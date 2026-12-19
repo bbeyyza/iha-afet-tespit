@@ -1,0 +1,58 @@
+{
+  "Hazır model": {
+    "yontem": "Hazır model",
+    "FPS": 59.4,
+    "gercek_kutu": 16224,
+    "tahmin_kutu": 5185,
+    "kesinlik": 0.862,
+    "duyarlilik": 0.276,
+    "MOTA": 0.226,
+    "IDF1": 0.355,
+    "kimlik_degisimi": 100,
+    "gercek_kisi": 153,
+    "sayilan_kisi": 149,
+    "sayilan_gercek_orani": 0.97
+  },
+  "Hazır model + SAHI": {
+    "yontem": "Hazır model + SAHI",
+    "FPS": 6.6,
+    "gercek_kutu": 16224,
+    "tahmin_kutu": 13305,
+    "kesinlik": 0.754,
+    "duyarlilik": 0.618,
+    "MOTA": 0.399,
+    "IDF1": 0.57,
+    "kimlik_degisimi": 281,
+    "gercek_kisi": 153,
+    "sayilan_kisi": 382,
+    "sayilan_gercek_orani": 2.5
+  },
+  "Eğitilen model": {
+    "yontem": "Eğitilen model",
+    "FPS": 43.3,
+    "gercek_kutu": 16224,
+    "tahmin_kutu": 17381,
+    "kesinlik": 0.642,
+    "duyarlilik": 0.688,
+    "MOTA": 0.282,
+    "IDF1": 0.534,
+    "kimlik_degisimi": 369,
+    "gercek_kisi": 153,
+    "sayilan_kisi": 547,
+    "sayilan_gercek_orani": 3.58
+  },
+  "Eğitilen model + SAHI": {
+    "yontem": "Eğitilen model + SAHI",
+    "FPS": 6.5,
+    "gercek_kutu": 16224,
+    "tahmin_kutu": 23959,
+    "kesinlik": 0.49,
+    "duyarlilik": 0.723,
+    "MOTA": -0.056,
+    "IDF1": 0.47,
+    "kimlik_degisimi": 419,
+    "gercek_kisi": 153,
+    "sayilan_kisi": 874,
+    "sayilan_gercek_orani": 5.71
+  }
+}

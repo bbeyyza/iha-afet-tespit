@@ -1,0 +1,22 @@
+{
+  "egitim": {
+    "goruntu": 6471,
+    "kisisiz_goruntu": 787,
+    "kazazede_kutusu": 106396,
+    "goruntu_basina_ortalama_kutu": 16.4,
+    "ortanca_kutu_px": 17.4,
+    "yuzde_kucuk_32px_alti": 83.4,
+    "yuzde_16px_alti": 44.5,
+    "yuzde_640ta_8px_alti": 53.6
+  },
+  "dogrulama": {
+    "goruntu": 548,
+    "kisisiz_goruntu": 17,
+    "kazazede_kutusu": 13969,
+    "goruntu_basina_ortalama_kutu": 25.5,
+    "ortanca_kutu_px": 17.0,
+    "yuzde_kucuk_32px_alti": 88.6,
+    "yuzde_16px_alti": 45.6,
+    "yuzde_640ta_8px_alti": 46.3
+  }
+}

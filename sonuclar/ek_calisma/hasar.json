@@ -1,0 +1,108 @@
+{
+  "dagilim": {
+    "Normal": {
+      "train": 3073,
+      "val": 658,
+      "test": 659
+    },
+    "Yıkık bina": {
+      "train": 357,
+      "val": 76,
+      "test": 78
+    },
+    "Trafik kazası": {
+      "train": 339,
+      "val": 72,
+      "test": 74
+    },
+    "Sel": {
+      "train": 368,
+      "val": 78,
+      "test": 80
+    },
+    "Yangın": {
+      "train": 364,
+      "val": 78,
+      "test": 79
+    }
+  },
+  "dogruluk": 0.988,
+  "makro_F1": 0.979,
+  "sinif": {
+    "Yıkık bina": {
+      "test_goruntu": 78,
+      "kesinlik": 1.0,
+      "duyarlilik": 0.962,
+      "F1": 0.98
+    },
+    "Yangın": {
+      "test_goruntu": 79,
+      "kesinlik": 0.987,
+      "duyarlilik": 0.987,
+      "F1": 0.987
+    },
+    "Sel": {
+      "test_goruntu": 80,
+      "kesinlik": 0.987,
+      "duyarlilik": 0.975,
+      "F1": 0.981
+    },
+    "Normal": {
+      "test_goruntu": 659,
+      "kesinlik": 0.989,
+      "duyarlilik": 0.997,
+      "F1": 0.993
+    },
+    "Trafik kazası": {
+      "test_goruntu": 74,
+      "kesinlik": 0.959,
+      "duyarlilik": 0.946,
+      "F1": 0.952
+    }
+  },
+  "ms_goruntu": 6.7,
+  "karisiklik": [
+    [
+      75,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      78,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      78,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      657,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      4,
+      70
+    ]
+  ],
+  "siniflar": [
+    "Yıkık bina",
+    "Yangın",
+    "Sel",
+    "Normal",
+    "Trafik kazası"
+  ]
+}

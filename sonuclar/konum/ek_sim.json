@@ -1,0 +1,70 @@
+{
+  "60": {
+    "temel": {
+      "ortalama_m": 2.96,
+      "yuzde95_m": 5.79,
+      "ornek": 3000
+    },
+    "zemin_2m": {
+      "ortalama_m": 3.07,
+      "yuzde95_m": 5.97,
+      "ornek": 3000
+    },
+    "zemin_5m": {
+      "ortalama_m": 3.79,
+      "yuzde95_m": 8.03,
+      "ornek": 3000
+    },
+    "gecikme_0_2s": {
+      "ortalama_m": 3.45,
+      "yuzde95_m": 6.65,
+      "ornek": 3000
+    },
+    "ort20_bagimsiz_gps": {
+      "ortalama_m": 0.61,
+      "yuzde95_m": 1.2,
+      "ornek": 3000,
+      "tek_kare_ortalama_m": 2.71
+    },
+    "ort20_sabit_gps": {
+      "ortalama_m": 2.56,
+      "yuzde95_m": 5.06,
+      "ornek": 3000,
+      "tek_kare_ortalama_m": 2.75
+    }
+  },
+  "120": {
+    "temel": {
+      "ortalama_m": 3.9,
+      "yuzde95_m": 8.04,
+      "ornek": 3000
+    },
+    "zemin_2m": {
+      "ortalama_m": 3.96,
+      "yuzde95_m": 8.19,
+      "ornek": 3000
+    },
+    "zemin_5m": {
+      "ortalama_m": 4.59,
+      "yuzde95_m": 9.62,
+      "ornek": 3000
+    },
+    "gecikme_0_2s": {
+      "ortalama_m": 4.26,
+      "yuzde95_m": 8.63,
+      "ornek": 3000
+    },
+    "ort20_bagimsiz_gps": {
+      "ortalama_m": 0.71,
+      "yuzde95_m": 1.41,
+      "ornek": 3000,
+      "tek_kare_ortalama_m": 3.15
+    },
+    "ort20_sabit_gps": {
+      "ortalama_m": 2.59,
+      "yuzde95_m": 5.14,
+      "ornek": 3000,
+      "tek_kare_ortalama_m": 3.18
+    }
+  }
+}

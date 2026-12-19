@@ -1,0 +1,14 @@
+{
+  "Hazır model (COCO)": {
+    "kesinlik": 0.479,
+    "duyarlilik": 0.246,
+    "mAP50": 0.238,
+    "mAP50_95": 0.092
+  },
+  "Eğitilen model (VisDrone)": {
+    "kesinlik": 0.713,
+    "duyarlilik": 0.508,
+    "mAP50": 0.564,
+    "mAP50_95": 0.241
+  }
+}

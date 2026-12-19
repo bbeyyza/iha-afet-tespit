@@ -1,0 +1,272 @@
+{
+  "test_dev": {
+    "goruntu": 1610,
+    "kutu": 27382,
+    "Hazır model (COCO)": {
+      "kesinlik": 0.377,
+      "duyarlilik": 0.115,
+      "mAP50": 0.107,
+      "mAP50_95": 0.047
+    },
+    "Eğitilen model (VisDrone)": {
+      "kesinlik": 0.572,
+      "duyarlilik": 0.324,
+      "mAP50": 0.333,
+      "mAP50_95": 0.13
+    }
+  },
+  "hasar": {
+    "dagilim": {
+      "Normal": {
+        "train": 3073,
+        "val": 658,
+        "test": 659
+      },
+      "Yıkık bina": {
+        "train": 357,
+        "val": 76,
+        "test": 78
+      },
+      "Trafik kazası": {
+        "train": 339,
+        "val": 72,
+        "test": 74
+      },
+      "Sel": {
+        "train": 368,
+        "val": 78,
+        "test": 80
+      },
+      "Yangın": {
+        "train": 364,
+        "val": 78,
+        "test": 79
+      }
+    },
+    "dogruluk": 0.988,
+    "makro_F1": 0.979,
+    "sinif": {
+      "Yıkık bina": {
+        "test_goruntu": 78,
+        "kesinlik": 1.0,
+        "duyarlilik": 0.962,
+        "F1": 0.98
+      },
+      "Yangın": {
+        "test_goruntu": 79,
+        "kesinlik": 0.987,
+        "duyarlilik": 0.987,
+        "F1": 0.987
+      },
+      "Sel": {
+        "test_goruntu": 80,
+        "kesinlik": 0.987,
+        "duyarlilik": 0.975,
+        "F1": 0.981
+      },
+      "Normal": {
+        "test_goruntu": 659,
+        "kesinlik": 0.989,
+        "duyarlilik": 0.997,
+        "F1": 0.993
+      },
+      "Trafik kazası": {
+        "test_goruntu": 74,
+        "kesinlik": 0.959,
+        "duyarlilik": 0.946,
+        "F1": 0.952
+      }
+    },
+    "ms_goruntu": 6.7,
+    "karisiklik": [
+      [
+        75,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        78,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        78,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        657,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        70
+      ]
+    ],
+    "siniflar": [
+      "Yıkık bina",
+      "Yangın",
+      "Sel",
+      "Normal",
+      "Trafik kazası"
+    ]
+  },
+  "takip_v2": {
+    "Hazır model": {
+      "yontem": "Hazır model",
+      "guven": 0.3,
+      "FPS": 62.4,
+      "kare": 1050,
+      "yok_sayilan_tespit": 102,
+      "gercek_kutu": 19950,
+      "tahmin_kutu": 5778,
+      "kesinlik": 0.837,
+      "duyarlilik": 0.242,
+      "MOTA": 0.189,
+      "IDF1": 0.317,
+      "kimlik_degisimi": 113,
+      "gercek_kisi": 191,
+      "sayilan_kisi": 167,
+      "sayilan_gercek_orani": 0.87,
+      "sayilan_kisi_10": 108,
+      "oran_10": 0.57,
+      "sayilan_kisi_25": 65,
+      "oran_25": 0.34
+    },
+    "Hazır model + SAHI": {
+      "yontem": "Hazır model + SAHI",
+      "guven": 0.3,
+      "FPS": 6.4,
+      "kare": 1050,
+      "yok_sayilan_tespit": 1576,
+      "gercek_kutu": 19950,
+      "tahmin_kutu": 14836,
+      "kesinlik": 0.768,
+      "duyarlilik": 0.571,
+      "MOTA": 0.382,
+      "IDF1": 0.545,
+      "kimlik_degisimi": 321,
+      "gercek_kisi": 191,
+      "sayilan_kisi": 392,
+      "sayilan_gercek_orani": 2.05,
+      "sayilan_kisi_10": 278,
+      "oran_10": 1.46,
+      "sayilan_kisi_25": 166,
+      "oran_25": 0.87
+    },
+    "Eğitilen model": {
+      "yontem": "Eğitilen model",
+      "guven": 0.3,
+      "FPS": 50.5,
+      "kare": 1050,
+      "yok_sayilan_tespit": 3739,
+      "gercek_kutu": 19950,
+      "tahmin_kutu": 22267,
+      "kesinlik": 0.572,
+      "duyarlilik": 0.638,
+      "MOTA": 0.139,
+      "IDF1": 0.481,
+      "kimlik_degisimi": 415,
+      "gercek_kisi": 191,
+      "sayilan_kisi": 648,
+      "sayilan_gercek_orani": 3.39,
+      "sayilan_kisi_10": 452,
+      "oran_10": 2.37,
+      "sayilan_kisi_25": 247,
+      "oran_25": 1.29
+    },
+    "Eğitilen model + SAHI": {
+      "yontem": "Eğitilen model + SAHI",
+      "guven": 0.3,
+      "FPS": 6.5,
+      "kare": 1050,
+      "yok_sayilan_tespit": 9261,
+      "gercek_kutu": 19950,
+      "tahmin_kutu": 28167,
+      "kesinlik": 0.484,
+      "duyarlilik": 0.683,
+      "MOTA": -0.068,
+      "IDF1": 0.458,
+      "kimlik_degisimi": 459,
+      "gercek_kisi": 191,
+      "sayilan_kisi": 853,
+      "sayilan_gercek_orani": 4.47,
+      "sayilan_kisi_10": 536,
+      "oran_10": 2.81,
+      "sayilan_kisi_25": 314,
+      "oran_25": 1.64
+    },
+    "Eğitilen model (eşik 0,40)": {
+      "yontem": "Eğitilen model (eşik 0,40)",
+      "guven": 0.4,
+      "FPS": 52.1,
+      "kare": 1050,
+      "yok_sayilan_tespit": 2448,
+      "gercek_kutu": 19950,
+      "tahmin_kutu": 20202,
+      "kesinlik": 0.613,
+      "duyarlilik": 0.62,
+      "MOTA": 0.21,
+      "IDF1": 0.493,
+      "kimlik_degisimi": 370,
+      "gercek_kisi": 191,
+      "sayilan_kisi": 560,
+      "sayilan_gercek_orani": 2.93,
+      "sayilan_kisi_10": 396,
+      "oran_10": 2.07,
+      "sayilan_kisi_25": 238,
+      "oran_25": 1.25
+    },
+    "Eğitilen model (eşik 0,50)": {
+      "yontem": "Eğitilen model (eşik 0,50)",
+      "guven": 0.5,
+      "FPS": 52.8,
+      "kare": 1050,
+      "yok_sayilan_tespit": 1465,
+      "gercek_kutu": 19950,
+      "tahmin_kutu": 16561,
+      "kesinlik": 0.687,
+      "duyarlilik": 0.57,
+      "MOTA": 0.295,
+      "IDF1": 0.515,
+      "kimlik_degisimi": 303,
+      "gercek_kisi": 191,
+      "sayilan_kisi": 452,
+      "sayilan_gercek_orani": 2.37,
+      "sayilan_kisi_10": 319,
+      "oran_10": 1.67,
+      "sayilan_kisi_25": 184,
+      "oran_25": 0.96
+    }
+  },
+  "diziler": [
+    "uav0000137_00458_v",
+    "uav0000086_00000_v",
+    "uav0000117_02622_v",
+    "uav0000339_00001_v",
+    "uav0000305_00000_v",
+    "uav0000268_05773_v",
+    "uav0000182_00000_v"
+  ],
+  "dizi_aciklama": {
+    "uav0000137_00458_v": "This scene is a chaotic intersection with cars and pedestrians moving around. No one seems to be following the traffic rules.",
+    "uav0000086_00000_v": "A drone flies over a large crowd of people at a sporting complex where people are playing basketball.",
+    "uav0000117_02622_v": "This scene shows a busy intersection at night with cars and pedestrians moving around. There seems to be a festial going on.",
+    "uav0000339_00001_v": "This scene is a drone shot of an intersection at dusk with cars, motorcycles, and pedestrians moving around. The scene is well lit.",
+    "uav0000305_00000_v": "This scene is a direct overhead shot of an intersection with cars and pedestrians moving around. Traffic seems to be orderly.",
+    "uav0000268_05773_v": "This scene depicts a highway with cars moving in both directions. The highway is surrounded by trees and buildings.",
+    "uav0000182_00000_v": "This scene shows a drone flying over a road with cars moving in both directions. The road is surrounded by trees."
+  }
+}
