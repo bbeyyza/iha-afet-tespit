@@ -18,10 +18,10 @@ def tespit(kare,k):
             B.append([p[0]-5,p[1]-20,p[0]+5,p[1]]);G.append(0.8)
     return np.array(B,float).reshape(-1,4),np.array(G)
 ids=iter(())
-def takip(B,G):  # kimliği konum sırasına göre değil, gerçek kişiye göre ver (test için)
+def takip(B,G,kare=None):  # kimliği konum sırasına göre değil, gerçek kişiye göre ver (test için)
     return B,G,np.arange(1,len(B)+1)
 # gerçek kimlik: takip fonksiyonu sırayı korur; kişiler görünür kaldıkça sıra sabit
-oz=sistem.calistir("v.mp4","out",tespit,takip,tel,hfov=84,en_az_kare=25,ilerleme=False)
+oz=sistem.calistir("v.mp4","out",tespit,takip,tel,hfov=84,en_az_sure_s=0.8,ilerleme=False)
 print(json.dumps(oz,ensure_ascii=False)[:400])
 h=pd.read_csv("out/hedefler.csv"); print(h[["takip_id","enlem","boylam","kare_sayisi","konum_yayilimi_m","sayildi","kisi_id"]])
 for i,(la,lo) in kisiler.items():

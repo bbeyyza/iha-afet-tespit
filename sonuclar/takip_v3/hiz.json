@@ -1,0 +1,72 @@
+{
+  "v1, 640, FP32": {
+    "tespit_ms": 17.8,
+    "takip_ms": 33.8,
+    "FPS": 19.4,
+    "duyarlilik": 0.571,
+    "kesinlik": 0.729,
+    "MOTA": 0.357,
+    "IDF1": 0.608,
+    "oran_secilen": 0.7
+  },
+  "v2, 1280, FP32": {
+    "tespit_ms": 36.9,
+    "takip_ms": 33.6,
+    "FPS": 14.2,
+    "duyarlilik": 0.631,
+    "kesinlik": 0.652,
+    "MOTA": 0.291,
+    "IDF1": 0.611,
+    "oran_secilen": 0.88
+  },
+  "v2, 1280, FP16": {
+    "tespit_ms": 26.3,
+    "takip_ms": 32.9,
+    "FPS": 16.9,
+    "duyarlilik": 0.632,
+    "kesinlik": 0.66,
+    "MOTA": 0.303,
+    "IDF1": 0.615,
+    "oran_secilen": 0.86
+  },
+  "v2, 960, FP16": {
+    "tespit_ms": 28.8,
+    "takip_ms": 33.5,
+    "FPS": 16.0,
+    "duyarlilik": 0.61,
+    "kesinlik": 0.754,
+    "MOTA": 0.409,
+    "IDF1": 0.637,
+    "oran_secilen": 0.73
+  },
+  "v2 + SAHI her karede": {
+    "tespit_ms": 203.1,
+    "takip_ms": 33.5,
+    "FPS": 4.2,
+    "duyarlilik": 0.631,
+    "kesinlik": 0.597,
+    "MOTA": 0.197,
+    "IDF1": 0.579,
+    "oran_secilen": 0.93
+  },
+  "v2 + SAHI her 3 karede": {
+    "tespit_ms": 82.7,
+    "takip_ms": 33.1,
+    "FPS": 8.6,
+    "duyarlilik": 0.629,
+    "kesinlik": 0.678,
+    "MOTA": 0.325,
+    "IDF1": 0.616,
+    "oran_secilen": 0.83
+  },
+  "v2 + SAHI her 5 karede": {
+    "tespit_ms": 58.6,
+    "takip_ms": 32.8,
+    "FPS": 10.9,
+    "duyarlilik": 0.63,
+    "kesinlik": 0.679,
+    "MOTA": 0.327,
+    "IDF1": 0.624,
+    "oran_secilen": 0.85
+  }
+}

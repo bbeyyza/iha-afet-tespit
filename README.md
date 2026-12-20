@@ -13,7 +13,7 @@ Hitit Üniversitesi Bilgisayar Mühendisliği – BM Tasarımı / Bitirme Çalı
 | Modül | Yöntem | Veri |
 |---|---|---|
 | Kişi tespiti | YOLOv8s (VisDrone üzerinde eğitildi), isteğe bağlı SAHI dilimleme | VisDrone-DET |
-| Takip ve sayım | ByteTrack | VisDrone-MOT |
+| Takip ve sayım | BoT-SORT + kamera hareketi telafisi (GMC) | VisDrone-MOT |
 | Hasar (sahne) sınıflandırması | YOLOv8s-cls, 5 sınıf | AIDER |
 | Coğrafi konumlandırma | Piksel → zemin izdüşümü (düz zemin varsayımı), Monte Carlo hata analizi | Benzetim |
 
@@ -28,13 +28,18 @@ Hitit Üniversitesi Bilgisayar Mühendisliği – BM Tasarımı / Bitirme Çalı
 | v1: VisDrone, 640 eğitim | 1280 | 0,683 | 0,462 | 0,433 | 23,4 |
 | v2: v1 + 1280 ince ayar | 1280 | 0,730 | **0,487** | **0,453** | 26,2 |
 
-**Takip (VisDrone-MOT, 7 dizi, 1.050 kare)**
+**Takip ve sayım (VisDrone-MOT).** 7 dizinin 3'ü ayar, 4'ü test için ayrılmıştır; bütün ayarlar yalnızca ayar dizilerinde seçilmiştir. Test dizilerindeki sonuçlar:
 
-| Yapılandırma | MOTA | IDF1 | FPS |
-|---|---|---|---|
-| Hazır model | 0,189 | 0,317 | 62,4 |
-| Hazır model + SAHI | 0,382 | 0,545 | 6,4 |
-| Eğitilen model, eşik 0,50 | 0,295 | 0,515 | 52,8 |
+| Yapılandırma | Duyarlılık | MOTA | IDF1 | Kimlik değişimi | Sayılan / gerçek |
+|---|---|---|---|---|---|
+| Önceki: v1 (640) + ByteTrack | 0,550 | 0,292 | 0,505 | 151 | 0,70 |
+| v2 (1280) + ByteTrack | 0,494 | 0,349 | 0,519 | 86 | 0,55 |
+| v2 (1280) + BoT-SORT, GMC kapalı | 0,560 | 0,256 | 0,509 | 152 | 0,71 |
+| **v2 (1280) + BoT-SORT + GMC** | **0,631** | 0,291 | **0,611** | **42** | **0,88** |
+
+Kamera hareketi telafisi (GMC) kimlik değişimini 152'den 42'ye indirmektedir. Seyrek sahnelerde (kare başına 1–4 kişi) yanlış tespitler sayımı bozmaktadır; ayrıntılar `sonuclar/takip_v3/` klasöründedir.
+
+**Hız (T4, test dizileri, BoT-SORT + GMC):** v2 1280 FP16 ile 16,9 kare/s; SAHI her karede 4,2 kare/s ve başarımı artırmamaktadır.
 
 **Hasar sınıflandırması (AIDER test kümesi, 970 görüntü):** doğruluk 0,988; makro F1 0,979; 6,7 ms/görüntü. Algısal özet (pHash) denetiminde 118 test görüntüsünün eğitim kümesinde yakın kopyası bulunmuş (117'si Normal sınıfında); bunlar çıkarıldığında doğruluk 0,987 olarak kalmıştır. Grad-CAM ısı haritaları `sonuclar/hasar_denetimi/` klasöründedir.
 

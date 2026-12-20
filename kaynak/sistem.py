@@ -85,7 +85,7 @@ class Telemetri:
 class KisiTespit:
     """YOLO kişi modeli; isteğe bağlı olarak her N karede bir SAHI dilimli çıkarım."""
 
-    def __init__(self, agirlik, guven=0.5, imgsz=640, sahi_her=0, dilim=640, cihaz=None):
+    def __init__(self, agirlik, guven=0.1, imgsz=1280, sahi_her=0, dilim=640, cihaz=None):
         from ultralytics import YOLO
         import torch
         self.cihaz = cihaz or ("cuda:0" if torch.cuda.is_available() else "cpu")
@@ -97,7 +97,8 @@ class KisiTespit:
             for tur in ("ultralytics", "yolov8"):
                 try:
                     self.sahi = AutoDetectionModel.from_pretrained(model_type=tur, model_path=agirlik,
-                                                                   confidence_threshold=guven, device=self.cihaz)
+                                                                   confidence_threshold=guven, device=self.cihaz,
+                                                                   image_size=dilim)
                     break
                 except Exception:
                     continue
@@ -118,22 +119,55 @@ class KisiTespit:
         return r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy()
 
 
+def _ul_yap(cls, a, fps):
+    """Ultralytics sürümleri arasında kurucu imzası değişebildiği için kare hızı uygun adla verilir."""
+    import inspect
+    prm = inspect.signature(cls.__init__).parameters
+    for k in ("frame_rate", "fps"):
+        if k in prm:
+            return cls(a, **{k: int(round(fps))})
+    return cls(a)
+
+
 class Takipci:
-    """supervision ByteTrack sarmalayıcısı (değerlendirmede kullanılan takipçiyle aynı)."""
+    """Takipçi sarmalayıcısı.
+    botsort   : BoT-SORT + kamera hareketi telafisi (GMC) – test dizilerinde en yüksek IDF1 (varsayılan)
+    bytetrack : ByteTrack (supervision) – daha hızlı, kimlik değişimi daha fazla
+    Ayarlar (eşik 0,6, tampon 30 kare) BC defterinde ayar dizilerinde seçilmiştir."""
 
-    def __init__(self, fps):
-        import supervision as sv
-        self.sv = sv
-        self.iz = sv.ByteTrack(frame_rate=int(round(fps)))
+    def __init__(self, fps, tur="botsort", esik=0.6, tampon=30, gmc=True):
+        self.tur = tur
+        if tur == "bytetrack":
+            import supervision as sv
+            self.sv = sv
+            self.t = sv.ByteTrack(track_activation_threshold=esik, lost_track_buffer=tampon, frame_rate=int(round(fps)))
+            return
+        import types
+        import yaml
+        from ultralytics.trackers.bot_sort import BOTSORT
+        from ultralytics.utils.checks import check_yaml
+        a = yaml.safe_load(open(check_yaml("botsort.yaml")))
+        a.update(track_high_thresh=esik, new_track_thresh=esik, track_low_thresh=0.1, track_buffer=tampon,
+                 with_reid=False, gmc_method=a.get("gmc_method", "sparseOptFlow") if gmc else "none")
+        self.t = _ul_yap(BOTSORT, types.SimpleNamespace(**a), fps)
 
-    def __call__(self, kutular, guvenler):
-        sv = self.sv
-        d = sv.Detections(xyxy=kutular.astype(np.float32), confidence=guvenler.astype(np.float32),
-                          class_id=np.zeros(len(kutular), int))
-        d = self.iz.update_with_detections(d)
-        if d.tracker_id is None or len(d) == 0:
-            return np.zeros((0, 4)), np.zeros(0), np.zeros(0, int)
-        return d.xyxy, d.confidence, d.tracker_id.astype(int)
+    def __call__(self, kutular, guvenler, kare=None):
+        bos = (np.zeros((0, 4)), np.zeros(0), np.zeros(0, int))
+        if self.tur == "bytetrack":
+            sv = self.sv
+            d = sv.Detections(xyxy=kutular.astype(np.float32), confidence=guvenler.astype(np.float32),
+                              class_id=np.zeros(len(kutular), int))
+            d = self.t.update_with_detections(d)
+            if d.tracker_id is None or len(d) == 0:
+                return bos
+            return d.xyxy, d.confidence, d.tracker_id.astype(int)
+        from ultralytics.engine.results import Boxes
+        veri = (np.concatenate([kutular, guvenler[:, None], np.zeros((len(kutular), 1))], 1).astype(np.float32)
+                if len(kutular) else np.zeros((0, 6), np.float32))
+        o = np.asarray(self.t.update(Boxes(veri, kare.shape[:2]), kare))
+        if len(o) == 0:
+            return bos
+        return o[:, :4], o[:, 5], o[:, 4].astype(int)
 
 
 class HasarSiniflandirici:
@@ -193,12 +227,13 @@ def ascii_tr(s):
 
 # --------------------------------------------------------------------------- ana hat
 def calistir(video, cikti, tespit, takip, telemetri, hfov=84.0, hasar=None, hasar_her_s=1.0,
-             en_az_kare=25, birlestir_m=2.0, max_kare=None, video_yaz=True, ilerleme=True):
+             en_az_sure_s=1.7, birlestir_m=2.0, max_kare=None, video_yaz=True, ilerleme=True):
     os.makedirs(cikti, exist_ok=True)
     cap = cv2.VideoCapture(str(video))
     if not cap.isOpened():
         raise FileNotFoundError(video)
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    en_az_kare = max(1, int(round(en_az_sure_s * fps)))
     W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     toplam = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 0
     if max_kare:
@@ -222,7 +257,7 @@ def calistir(video, cikti, tespit, takip, telemetri, hfov=84.0, hasar=None, hasa
         tel = telemetri.an(t)
 
         t0 = time.time(); kutular, guvenler = tespit(kare, k); sure_tespit += time.time() - t0
-        t0 = time.time(); kutular, guvenler, kimlik = takip(kutular, guvenler); sure_takip += time.time() - t0
+        t0 = time.time(); kutular, guvenler, kimlik = takip(kutular, guvenler, kare); sure_takip += time.time() - t0
 
         if hasar is not None and k % hasar_adim == 0:
             t0 = time.time(); olas = hasar(kare); sure_hasar += time.time() - t0
@@ -292,7 +327,7 @@ def calistir(video, cikti, tespit, takip, telemetri, hfov=84.0, hasar=None, hasa
             "isleme_fps": round(k / gecen, 2) if gecen else None,
             "ms_kare": {"tespit": round(1000 * sure_tespit / max(k, 1), 1), "takip": round(1000 * sure_takip / max(k, 1), 1),
                         "hasar": round(1000 * sure_hasar / max(len(hasar_satir), 1), 1) if hasar_satir else None},
-            "iz_sayisi": len(hedefler), "en_az_kare": en_az_kare, "sayilan_iz": len(sayilan),
+            "iz_sayisi": len(hedefler), "en_az_sure_s": en_az_sure_s, "en_az_kare": en_az_kare, "sayilan_iz": len(sayilan),
             "birlestirme_yaricapi_m": birlestir_m, "sayilan_kisi": len(kisi_no),
             "sahne_sinifi": (Counter(h["sinif"] for h in hasar_satir).most_common(1)[0][0] if hasar_satir else None),
             "telemetri": "varsayılan (sabit, gerçek uçuş verisi değil)" if telemetri.varsayilan else "dosyadan",
@@ -328,10 +363,12 @@ def main():
     a.add_argument("--pitch", type=float, default=90.0, help="90 = tam aşağı (kuş bakışı)")
     a.add_argument("--hiz", type=float, default=0.0, help="varsayılan telemetride düz uçuş hızı (m/s)")
     a.add_argument("--hfov", type=float, default=84.0)
-    a.add_argument("--guven", type=float, default=0.5)
-    a.add_argument("--imgsz", type=int, default=640)
+    a.add_argument("--takipci", choices=["botsort", "bytetrack"], default="botsort")
+    a.add_argument("--esik", type=float, default=0.6, help="takipçinin iz başlatma/eşleştirme eşiği")
+    a.add_argument("--gmc-kapali", action="store_true", help="kamera hareketi telafisini kapatır (daha hızlı)")
+    a.add_argument("--imgsz", type=int, default=1280)
     a.add_argument("--sahi-her", type=int, default=0, help="her N karede bir SAHI (0 = kapalı)")
-    a.add_argument("--en-az-kare", type=int, default=25)
+    a.add_argument("--en-az-sure", type=float, default=1.7, help="sayılmak için izin en az görünme süresi (s)")
     a.add_argument("--birlestir-m", type=float, default=2.0)
     a.add_argument("--max-kare", type=int)
     a.add_argument("--video-yazma", action="store_true")
@@ -343,9 +380,10 @@ def main():
     else:
         a.error("--telemetri veya --varsayilan-telemetri verilmelidir")
     cap = cv2.VideoCapture(o.video); fps = cap.get(cv2.CAP_PROP_FPS) or 30.0; cap.release()
-    ozet = calistir(o.video, o.cikti, KisiTespit(o.kisi_model, o.guven, o.imgsz, o.sahi_her), Takipci(fps), tel,
+    ozet = calistir(o.video, o.cikti, KisiTespit(o.kisi_model, 0.1, o.imgsz, o.sahi_her),
+                    Takipci(fps, o.takipci, o.esik, gmc=not o.gmc_kapali), tel,
                     hfov=o.hfov, hasar=HasarSiniflandirici(o.hasar_model) if o.hasar_model else None,
-                    en_az_kare=o.en_az_kare, birlestir_m=o.birlestir_m, max_kare=o.max_kare,
+                    en_az_sure_s=o.en_az_sure, birlestir_m=o.birlestir_m, max_kare=o.max_kare,
                     video_yaz=not o.video_yazma)
     print(json.dumps(ozet, ensure_ascii=False, indent=2))
 

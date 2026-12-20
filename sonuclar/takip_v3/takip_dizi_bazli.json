@@ -1,0 +1,46 @@
+{
+  "uav0000086_00000_v": {
+    "kare_basi_kisi": 36.7,
+    "duyarlilik": 0.741,
+    "kesinlik": 0.86,
+    "MOTA": 0.618,
+    "IDF1": 0.777,
+    "kimlik_degisimi": 12,
+    "gercek_kisi": 43,
+    "sayilan_kisi": 34,
+    "oran": 0.79
+  },
+  "uav0000117_02622_v": {
+    "kare_basi_kisi": 29.5,
+    "duyarlilik": 0.561,
+    "kesinlik": 0.732,
+    "MOTA": 0.35,
+    "IDF1": 0.579,
+    "kimlik_degisimi": 28,
+    "gercek_kisi": 46,
+    "sayilan_kisi": 30,
+    "oran": 0.65
+  },
+  "uav0000305_00000_v": {
+    "kare_basi_kisi": 3.7,
+    "duyarlilik": 0.273,
+    "kesinlik": 0.071,
+    "MOTA": -3.329,
+    "IDF1": 0.111,
+    "kimlik_degisimi": 2,
+    "gercek_kisi": 6,
+    "sayilan_kisi": 20,
+    "oran": 3.33
+  },
+  "uav0000268_05773_v": {
+    "kare_basi_kisi": 1.0,
+    "duyarlilik": 0.0,
+    "kesinlik": 0.0,
+    "MOTA": 0.0,
+    "IDF1": 0.0,
+    "kimlik_degisimi": 0,
+    "gercek_kisi": 1,
+    "sayilan_kisi": 0,
+    "oran": 0.0
+  }
+}

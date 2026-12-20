@@ -1,0 +1,79 @@
+{
+  "en_iyi_takipci": "BoT-SORT + GMC",
+  "esik": 0.6,
+  "tampon": 30,
+  "secilen_ayarlar": {
+    "ByteTrack (supervision)": [
+      0.6,
+      30
+    ],
+    "ByteTrack (Ultralytics)": [
+      0.6,
+      30
+    ],
+    "BoT-SORT + GMC": [
+      0.6,
+      30
+    ]
+  },
+  "sayim_n": 50,
+  "birlestirme": true,
+  "sayim_ayar": {
+    "birlestirme=kapalı, en az 3 kare": {
+      "birlestirme": false,
+      "n": 3,
+      "oran": 1.57,
+      "IDF1": 0.602,
+      "MOTA": 0.169
+    },
+    "birlestirme=kapalı, en az 10 kare": {
+      "birlestirme": false,
+      "n": 10,
+      "oran": 1.52,
+      "IDF1": 0.602,
+      "MOTA": 0.169
+    },
+    "birlestirme=kapalı, en az 25 kare": {
+      "birlestirme": false,
+      "n": 25,
+      "oran": 1.22,
+      "IDF1": 0.602,
+      "MOTA": 0.169
+    },
+    "birlestirme=kapalı, en az 50 kare": {
+      "birlestirme": false,
+      "n": 50,
+      "oran": 0.98,
+      "IDF1": 0.602,
+      "MOTA": 0.169
+    },
+    "birlestirme=açık, en az 3 kare": {
+      "birlestirme": true,
+      "n": 3,
+      "oran": 1.45,
+      "IDF1": 0.595,
+      "MOTA": 0.169
+    },
+    "birlestirme=açık, en az 10 kare": {
+      "birlestirme": true,
+      "n": 10,
+      "oran": 1.41,
+      "IDF1": 0.595,
+      "MOTA": 0.169
+    },
+    "birlestirme=açık, en az 25 kare": {
+      "birlestirme": true,
+      "n": 25,
+      "oran": 1.2,
+      "IDF1": 0.595,
+      "MOTA": 0.169
+    },
+    "birlestirme=açık, en az 50 kare": {
+      "birlestirme": true,
+      "n": 50,
+      "oran": 0.99,
+      "IDF1": 0.595,
+      "MOTA": 0.169
+    }
+  }
+}
