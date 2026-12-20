@@ -21,12 +21,12 @@ Hitit Üniversitesi Bilgisayar Mühendisliği – BM Tasarımı / Bitirme Çalı
 
 **Kişi tespiti (VisDrone)**
 
-| Model | Küme | mAP50 | Duyarlılık |
-|---|---|---|---|
-| Hazır YOLOv8s (COCO) | Doğrulama | 0,238 | 0,246 |
-| Eğitilen YOLOv8s | Doğrulama | 0,564 | 0,508 |
-| Hazır YOLOv8s (COCO) | Test-dev | 0,107 | 0,115 |
-| Eğitilen YOLOv8s | Test-dev | 0,333 | 0,324 |
+| Model | Giriş | Doğrulama mAP50 | Test-dev mAP50 | Test-dev duyarlılık | ms/görüntü (T4) |
+|---|---|---|---|---|---|
+| Hazır YOLOv8s (COCO) | 640 | 0,238 | 0,107 | 0,115 | – |
+| v1: VisDrone, 640 eğitim | 640 | 0,564 | 0,333 | 0,324 | 5,2 |
+| v1: VisDrone, 640 eğitim | 1280 | 0,683 | 0,462 | 0,433 | 23,4 |
+| v2: v1 + 1280 ince ayar | 1280 | 0,730 | **0,487** | **0,453** | 26,2 |
 
 **Takip (VisDrone-MOT, 7 dizi, 1.050 kare)**
 

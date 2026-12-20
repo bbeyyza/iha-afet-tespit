@@ -1,0 +1,44 @@
+{
+  "v1 (640 eğitim) @640 | val": {
+    "kesinlik": 0.713,
+    "duyarlilik": 0.508,
+    "mAP50": 0.564,
+    "mAP50_95": 0.241,
+    "ms_goruntu": 5.4
+  },
+  "v1 (640 eğitim) @640 | test": {
+    "kesinlik": 0.572,
+    "duyarlilik": 0.324,
+    "mAP50": 0.333,
+    "mAP50_95": 0.13,
+    "ms_goruntu": 5.2
+  },
+  "v1 (640 eğitim) @1280 | val": {
+    "kesinlik": 0.752,
+    "duyarlilik": 0.62,
+    "mAP50": 0.683,
+    "mAP50_95": 0.312,
+    "ms_goruntu": 20.3
+  },
+  "v1 (640 eğitim) @1280 | test": {
+    "kesinlik": 0.646,
+    "duyarlilik": 0.433,
+    "mAP50": 0.462,
+    "mAP50_95": 0.184,
+    "ms_goruntu": 23.4
+  },
+  "v2 (1280 eğitim) @1280 | val": {
+    "kesinlik": 0.783,
+    "duyarlilik": 0.657,
+    "mAP50": 0.73,
+    "mAP50_95": 0.351,
+    "ms_goruntu": 23.8
+  },
+  "v2 (1280 eğitim) @1280 | test": {
+    "kesinlik": 0.667,
+    "duyarlilik": 0.453,
+    "mAP50": 0.487,
+    "mAP50_95": 0.201,
+    "ms_goruntu": 26.2
+  }
+}
