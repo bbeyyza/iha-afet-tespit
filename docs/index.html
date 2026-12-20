@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Afet tespit paneli</title>
-<meta name="claude:search" content="İHA videosunda tespit edilen ve takip edilen kişileri gösteren bir komuta paneli. İşaretli video oynatılırken o anda görünen kişiler yer planında ve listede vurgulanır; sayım, işleme hızı ve sahne (hasar) sınıfı üstte yer alır. Kalabalık ve seyrek iki demo sahnesi arasında geçilebilir. Arama kurtarma, kazazede tespiti ve operasyon paneli olarak da düşünülebilir.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -206,7 +205,6 @@ $('kopya').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(JSON.stringify(g)); $('kopya').textContent = 'Kopyalandı'; } catch (e) { $('kopya').textContent = 'Kopyalanamadı'; }
   setTimeout(() => $('kopya').textContent = "GeoJSON'u kopyala", 2000);
 });
-addEventListener('claude:export', e => e.detail.setRows('#tablo', D.hedef.filter(h => h.s).map(h => ({'Kişi': String(h.k), 'İz': String(h.t), 'Görüldüğü süre': tr1(h.a) + '–' + tr1(h.b) + ' s', 'Kare': String(h.f), 'Güven': tr1(h.g, 2), 'Enlem': String(h.la), 'Boylam': String(h.lo)}))));
 const cz = new ResizeObserver(() => { if (D) { cizgiCiz(); guncelle(); } }); cz.observe(cizgi);
 let ilk = 'kalabalik'; try { const k = localStorage.getItem('panel-sahne'); if (k && V[k]) ilk = k; } catch (e) {}
 sahne(ilk);

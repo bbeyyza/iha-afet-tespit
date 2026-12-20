@@ -1,1 +1,0 @@
-Web paneli. Videolar (video_kalabalik.mp4, video_seyrek.mp4) boyutları nedeniyle depoda yoktur; E_Uctan_Uca_Demo defterinin ürettiği isaretli.mp4 dosyaları bu adlarla bu klasöre konup klasörde `python -m http.server` çalıştırılarak açılabilir.
