@@ -36,7 +36,7 @@ Hitit Üniversitesi Bilgisayar Mühendisliği – BM Tasarımı / Bitirme Çalı
 | Hazır model + SAHI | 0,382 | 0,545 | 6,4 |
 | Eğitilen model, eşik 0,50 | 0,295 | 0,515 | 52,8 |
 
-**Hasar sınıflandırması (AIDER test kümesi, 970 görüntü):** doğruluk 0,988; makro F1 0,979; 6,7 ms/görüntü. Veri sızıntısı denetimi `defterler/4_D_Hasar_Sizinti_GradCAM.ipynb` ile yapılmaktadır.
+**Hasar sınıflandırması (AIDER test kümesi, 970 görüntü):** doğruluk 0,988; makro F1 0,979; 6,7 ms/görüntü. Algısal özet (pHash) denetiminde 118 test görüntüsünün eğitim kümesinde yakın kopyası bulunmuş (117'si Normal sınıfında); bunlar çıkarıldığında doğruluk 0,987 olarak kalmıştır. Grad-CAM ısı haritaları `sonuclar/hasar_denetimi/` klasöründedir.
 
 **Konum hatası (Monte Carlo, kuş bakışı):** 30 m irtifada 2,66 m; 120 m irtifada 3,84 m (ortanca).
 

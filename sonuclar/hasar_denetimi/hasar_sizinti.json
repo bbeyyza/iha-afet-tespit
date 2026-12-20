@@ -1,0 +1,47 @@
+{
+  "esik_aciklama": "pHash Hamming uzaklığı; ≤6 yakın kopya, ≤10 benzer",
+  "tum_test": {
+    "n": 970,
+    "dogru": 958,
+    "dogruluk": 0.9876
+  },
+  "temiz_6": {
+    "n": 852,
+    "dogru": 841,
+    "dogruluk": 0.9871
+  },
+  "temiz_10": {
+    "n": 779,
+    "dogru": 768,
+    "dogruluk": 0.9859
+  },
+  "yakin_kopya_6": 118,
+  "benzer_10": 191,
+  "sinif_bazinda_yakin_kopya_6": {
+    "Yıkık bina": {
+      "test": 78,
+      "yakin_kopya": 0,
+      "temiz_dogruluk": 0.9615
+    },
+    "Yangın": {
+      "test": 79,
+      "yakin_kopya": 0,
+      "temiz_dogruluk": 0.9873
+    },
+    "Sel": {
+      "test": 80,
+      "yakin_kopya": 0,
+      "temiz_dogruluk": 0.9875
+    },
+    "Normal": {
+      "test": 659,
+      "yakin_kopya": 117,
+      "temiz_dogruluk": 0.9963
+    },
+    "Trafik kazası": {
+      "test": 74,
+      "yakin_kopya": 1,
+      "temiz_dogruluk": 0.9452
+    }
+  }
+}
