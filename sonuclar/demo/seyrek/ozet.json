@@ -1,0 +1,26 @@
+{
+  "video": "/content/drive/MyDrive/iha_proje/demo/demo_seyrek_uav0000182_00000_v.mp4",
+  "kare": 363,
+  "fps_video": 30.0,
+  "cozunurluk": "1344x756",
+  "isleme_fps": 17.4,
+  "ms_kare": {
+    "tespit": 25.9,
+    "takip": 16.4,
+    "hasar": 21.4
+  },
+  "iz_sayisi": 81,
+  "en_az_sure_s": 1.7,
+  "en_az_kare": 51,
+  "sayilan_iz": 43,
+  "birlestirme_yaricapi_m": 2.0,
+  "sayilan_kisi": 43,
+  "sahne_sinifi": "Normal",
+  "telemetri": "varsayılan (sabit, gerçek uçuş verisi değil)",
+  "hfov_deg": 84.0,
+  "varsayimlar": [
+    "Zemin düzdür",
+    "Kişinin yer konumu kutunun alt ortasından hesaplanır",
+    "İz konumu karelerdeki konumların ortancasıdır"
+  ]
+}

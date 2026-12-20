@@ -1,0 +1,779 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9556307,
+     40.5511177
+    ]
+   },
+   "properties": {
+    "kisi_id": 1,
+    "takip_id": 2,
+    "guven": 0.5773,
+    "kare_sayisi": 77,
+    "ilk_s": 0.0,
+    "son_s": 2.53
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9551657,
+     40.5512144
+    ]
+   },
+   "properties": {
+    "kisi_id": 2,
+    "takip_id": 5,
+    "guven": 0.503,
+    "kare_sayisi": 94,
+    "ilk_s": 0.0,
+    "son_s": 3.1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9555967,
+     40.5510666
+    ]
+   },
+   "properties": {
+    "kisi_id": 3,
+    "takip_id": 9,
+    "guven": 0.5475,
+    "kare_sayisi": 99,
+    "ilk_s": 0.2,
+    "son_s": 3.47
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9556701,
+     40.5509611
+    ]
+   },
+   "properties": {
+    "kisi_id": 4,
+    "takip_id": 10,
+    "guven": 0.5932,
+    "kare_sayisi": 88,
+    "ilk_s": 0.2,
+    "son_s": 3.1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9555926,
+     40.5509239
+    ]
+   },
+   "properties": {
+    "kisi_id": 5,
+    "takip_id": 12,
+    "guven": 0.6256,
+    "kare_sayisi": 164,
+    "ilk_s": 0.27,
+    "son_s": 5.7
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9555587,
+     40.5508654
+    ]
+   },
+   "properties": {
+    "kisi_id": 6,
+    "takip_id": 19,
+    "guven": 0.7151,
+    "kare_sayisi": 247,
+    "ilk_s": 1.07,
+    "son_s": 9.63
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9556183,
+     40.5510652
+    ]
+   },
+   "properties": {
+    "kisi_id": 7,
+    "takip_id": 21,
+    "guven": 0.5774,
+    "kare_sayisi": 51,
+    "ilk_s": 1.17,
+    "son_s": 2.83
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9556027,
+     40.5509768
+    ]
+   },
+   "properties": {
+    "kisi_id": 8,
+    "takip_id": 24,
+    "guven": 0.6317,
+    "kare_sayisi": 88,
+    "ilk_s": 1.4,
+    "son_s": 4.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9554526,
+     40.5512375
+    ]
+   },
+   "properties": {
+    "kisi_id": 9,
+    "takip_id": 27,
+    "guven": 0.5215,
+    "kare_sayisi": 188,
+    "ilk_s": 1.87,
+    "son_s": 8.1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9555966,
+     40.5509276
+    ]
+   },
+   "properties": {
+    "kisi_id": 10,
+    "takip_id": 29,
+    "guven": 0.5258,
+    "kare_sayisi": 135,
+    "ilk_s": 2.1,
+    "son_s": 6.57
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9550948,
+     40.5511406
+    ]
+   },
+   "properties": {
+    "kisi_id": 11,
+    "takip_id": 30,
+    "guven": 0.5401,
+    "kare_sayisi": 72,
+    "ilk_s": 2.33,
+    "son_s": 4.7
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9556394,
+     40.5508378
+    ]
+   },
+   "properties": {
+    "kisi_id": 12,
+    "takip_id": 35,
+    "guven": 0.6916,
+    "kare_sayisi": 94,
+    "ilk_s": 3.17,
+    "son_s": 6.27
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.955438,
+     40.5512013
+    ]
+   },
+   "properties": {
+    "kisi_id": 13,
+    "takip_id": 37,
+    "guven": 0.5535,
+    "kare_sayisi": 210,
+    "ilk_s": 3.3,
+    "son_s": 10.27
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9554881,
+     40.5512568
+    ]
+   },
+   "properties": {
+    "kisi_id": 14,
+    "takip_id": 38,
+    "guven": 0.5346,
+    "kare_sayisi": 135,
+    "ilk_s": 3.4,
+    "son_s": 7.87
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9553606,
+     40.5511137
+    ]
+   },
+   "properties": {
+    "kisi_id": 15,
+    "takip_id": 39,
+    "guven": 0.6658,
+    "kare_sayisi": 142,
+    "ilk_s": 3.7,
+    "son_s": 8.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9554921,
+     40.5510885
+    ]
+   },
+   "properties": {
+    "kisi_id": 16,
+    "takip_id": 41,
+    "guven": 0.5408,
+    "kare_sayisi": 95,
+    "ilk_s": 4.07,
+    "son_s": 7.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9553679,
+     40.551042
+    ]
+   },
+   "properties": {
+    "kisi_id": 17,
+    "takip_id": 43,
+    "guven": 0.6326,
+    "kare_sayisi": 110,
+    "ilk_s": 4.6,
+    "son_s": 8.23
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.955597,
+     40.5510418
+    ]
+   },
+   "properties": {
+    "kisi_id": 18,
+    "takip_id": 46,
+    "guven": 0.5841,
+    "kare_sayisi": 170,
+    "ilk_s": 5.3,
+    "son_s": 10.93
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9554978,
+     40.5508383
+    ]
+   },
+   "properties": {
+    "kisi_id": 19,
+    "takip_id": 47,
+    "guven": 0.6018,
+    "kare_sayisi": 104,
+    "ilk_s": 5.87,
+    "son_s": 9.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9553674,
+     40.5511079
+    ]
+   },
+   "properties": {
+    "kisi_id": 20,
+    "takip_id": 48,
+    "guven": 0.6869,
+    "kare_sayisi": 157,
+    "ilk_s": 5.87,
+    "son_s": 11.07
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.955357,
+     40.5508498
+    ]
+   },
+   "properties": {
+    "kisi_id": 21,
+    "takip_id": 49,
+    "guven": 0.6371,
+    "kare_sayisi": 123,
+    "ilk_s": 5.93,
+    "son_s": 10.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9552193,
+     40.5511267
+    ]
+   },
+   "properties": {
+    "kisi_id": 22,
+    "takip_id": 50,
+    "guven": 0.4493,
+    "kare_sayisi": 135,
+    "ilk_s": 5.93,
+    "son_s": 10.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9553823,
+     40.5511081
+    ]
+   },
+   "properties": {
+    "kisi_id": 23,
+    "takip_id": 51,
+    "guven": 0.6113,
+    "kare_sayisi": 154,
+    "ilk_s": 5.97,
+    "son_s": 11.07
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9553964,
+     40.5511048
+    ]
+   },
+   "properties": {
+    "kisi_id": 24,
+    "takip_id": 52,
+    "guven": 0.6399,
+    "kare_sayisi": 152,
+    "ilk_s": 6.0,
+    "son_s": 11.03
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9553314,
+     40.5508582
+    ]
+   },
+   "properties": {
+    "kisi_id": 25,
+    "takip_id": 54,
+    "guven": 0.6203,
+    "kare_sayisi": 132,
+    "ilk_s": 6.07,
+    "son_s": 10.43
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9553363,
+     40.551094
+    ]
+   },
+   "properties": {
+    "kisi_id": 26,
+    "takip_id": 55,
+    "guven": 0.6829,
+    "kare_sayisi": 148,
+    "ilk_s": 6.17,
+    "son_s": 11.07
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9552798,
+     40.5510848
+    ]
+   },
+   "properties": {
+    "kisi_id": 27,
+    "takip_id": 64,
+    "guven": 0.5592,
+    "kare_sayisi": 126,
+    "ilk_s": 6.5,
+    "son_s": 11.07
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9550294,
+     40.5510247
+    ]
+   },
+   "properties": {
+    "kisi_id": 28,
+    "takip_id": 65,
+    "guven": 0.6567,
+    "kare_sayisi": 118,
+    "ilk_s": 6.53,
+    "son_s": 10.43
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9555191,
+     40.5511096
+    ]
+   },
+   "properties": {
+    "kisi_id": 29,
+    "takip_id": 66,
+    "guven": 0.4869,
+    "kare_sayisi": 89,
+    "ilk_s": 6.53,
+    "son_s": 10.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9552239,
+     40.5509327
+    ]
+   },
+   "properties": {
+    "kisi_id": 30,
+    "takip_id": 67,
+    "guven": 0.6045,
+    "kare_sayisi": 100,
+    "ilk_s": 6.67,
+    "son_s": 9.97
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9560665,
+     40.5511322
+    ]
+   },
+   "properties": {
+    "kisi_id": 31,
+    "takip_id": 73,
+    "guven": 0.6148,
+    "kare_sayisi": 64,
+    "ilk_s": 6.97,
+    "son_s": 9.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9552835,
+     40.5508271
+    ]
+   },
+   "properties": {
+    "kisi_id": 32,
+    "takip_id": 79,
+    "guven": 0.5642,
+    "kare_sayisi": 99,
+    "ilk_s": 7.1,
+    "son_s": 10.37
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9554318,
+     40.5508671
+    ]
+   },
+   "properties": {
+    "kisi_id": 33,
+    "takip_id": 80,
+    "guven": 0.5449,
+    "kare_sayisi": 97,
+    "ilk_s": 7.17,
+    "son_s": 10.37
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9554683,
+     40.5508624
+    ]
+   },
+   "properties": {
+    "kisi_id": 34,
+    "takip_id": 81,
+    "guven": 0.7305,
+    "kare_sayisi": 98,
+    "ilk_s": 7.17,
+    "son_s": 10.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9550177,
+     40.5510385
+    ]
+   },
+   "properties": {
+    "kisi_id": 35,
+    "takip_id": 82,
+    "guven": 0.6229,
+    "kare_sayisi": 98,
+    "ilk_s": 7.17,
+    "son_s": 10.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9551735,
+     40.5509223
+    ]
+   },
+   "properties": {
+    "kisi_id": 36,
+    "takip_id": 84,
+    "guven": 0.6051,
+    "kare_sayisi": 86,
+    "ilk_s": 7.3,
+    "son_s": 10.13
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9554761,
+     40.550879
+    ]
+   },
+   "properties": {
+    "kisi_id": 37,
+    "takip_id": 87,
+    "guven": 0.5849,
+    "kare_sayisi": 94,
+    "ilk_s": 7.43,
+    "son_s": 10.53
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9552297,
+     40.5509517
+    ]
+   },
+   "properties": {
+    "kisi_id": 38,
+    "takip_id": 103,
+    "guven": 0.5871,
+    "kare_sayisi": 82,
+    "ilk_s": 7.9,
+    "son_s": 10.73
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9550361,
+     40.551065
+    ]
+   },
+   "properties": {
+    "kisi_id": 39,
+    "takip_id": 113,
+    "guven": 0.5507,
+    "kare_sayisi": 73,
+    "ilk_s": 8.13,
+    "son_s": 10.53
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9555523,
+     40.5509181
+    ]
+   },
+   "properties": {
+    "kisi_id": 40,
+    "takip_id": 116,
+    "guven": 0.629,
+    "kare_sayisi": 77,
+    "ilk_s": 8.2,
+    "son_s": 10.73
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9557353,
+     40.5509385
+    ]
+   },
+   "properties": {
+    "kisi_id": 41,
+    "takip_id": 128,
+    "guven": 0.6509,
+    "kare_sayisi": 56,
+    "ilk_s": 8.67,
+    "son_s": 10.5
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9558149,
+     40.5508806
+    ]
+   },
+   "properties": {
+    "kisi_id": 42,
+    "takip_id": 130,
+    "guven": 0.7243,
+    "kare_sayisi": 79,
+    "ilk_s": 8.67,
+    "son_s": 11.27
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.9552015,
+     40.5509499
+    ]
+   },
+   "properties": {
+    "kisi_id": 43,
+    "takip_id": 133,
+    "guven": 0.5201,
+    "kare_sayisi": 59,
+    "ilk_s": 8.7,
+    "son_s": 10.63
+   }
+  }
+ ]
+}
