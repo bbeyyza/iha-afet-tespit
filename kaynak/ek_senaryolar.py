@@ -64,5 +64,5 @@ for h in IRT:
             if x: ort.append(x[0]); tk.append(x[1])
         r[ad] = ist(ort); r[ad]["tek_kare_ortalama_m"] = round(sum(tk) / len(tk), 2)
     sonuc[str(h)] = r
-json.dump(sonuc, open("/home/claude/rapor/ek_sim.json", "w"), indent=2)
+json.dump(sonuc, open("ek_sim.json", "w"), indent=2)
 print(json.dumps(sonuc, indent=1))
