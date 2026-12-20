@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afet tespit paneli</title>
+<meta name="claude:search" content="İHA videosunda tespit edilen ve takip edilen kişileri gösteren bir komuta paneli. İşaretli video oynatılırken o anda görünen kişiler yer planında ve listede vurgulanır; sayım, işleme hızı ve sahne (hasar) sınıfı üstte yer alır. Kalabalık ve seyrek iki demo sahnesi arasında geçilebilir. Arama kurtarma, kazazede tespiti ve operasyon paneli olarak da düşünülebilir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--co:#ff6f59;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#13201d,#e7efec);--mut:light-dark(#5b6b67,#93a5a0);--line:light-dark(#dfe6e3,#24312e);--card:light-dark(#f4f7f5,#152320)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+#ust{background:var(--g);color:#fff}
+#ust .bas{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+#ust h1{font-size:clamp(30px,4vw,46px)}
+#ust p{margin:6px 0 0;color:var(--lime);max-width:62ch}
+.sek{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:12px}
+.sek button{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:transparent;color:#fff;font-weight:600}
+.sek button[aria-pressed=true]{background:var(--lime);color:var(--g)}
+.ana{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.ana{grid-template-columns:minmax(0,1fr)}}
+.kutu{background:rgba(0,0,0,.22);border-radius:14px;padding:12px}
+video{width:100%;display:block;border-radius:9px;background:#000;aspect-ratio:16/9}
+.etk{font-size:13px;color:var(--lime);margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#plan{width:100%;height:auto;display:block}
+#hasar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:10px;background:rgba(255,255,255,.1)}
+#hasar span{flex:1;border-right:1px solid rgba(0,0,0,.25)}
+.uyari{margin-top:14px;font-size:13px;color:var(--lime);border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
+</style>
+<header id="ust" class="band"><div class="in">
+ <div class="bas">
+  <div><h1>Afet tespit paneli</h1><p id="altbaslik">İHA videosunda kişi tespiti, takip, sayım ve yer konumu</p></div>
+  <div class="sek" role="group" aria-label="Sahne"><button id="s-kalabalik" aria-pressed="true">Kalabalık sahne</button><button id="s-seyrek" aria-pressed="false">Seyrek sahne</button></div>
+ </div>
+ <div class="ana">
+  <div class="kutu">
+   <p class="etk"><span>İşaretli video – kutular, iz numaraları ve sayaç sistem tarafından çizilmiştir</span><span id="zaman">0,0 s</span></p>
+   <video id="vid" controls muted playsinline preload="auto"></video>
+   <div id="hasar" aria-label="Saniyelik sahne sınıfı"></div>
+   <p class="etk" style="margin:6px 0 0"><span>Sahne sınıfı (saniyede bir)</span><span id="hasarYazi"></span></p>
+  </div>
+  <div class="kutu">
+   <p class="etk"><span>Yer planı – İHA'ya göre konum (m)</span><span id="aktifSay"></span></p>
+   <svg id="plan" viewBox="0 0 400 400" role="img" aria-label="Tespit edilen kişilerin yer planı"></svg>
+  </div>
+ </div>
+ <p class="uyari">Telemetri varsayılandır (sabit nokta, 30–40 m irtifa, eğik bakış): VisDrone videolarında uçuş verisi yoktur. Konumlar hesap hattının çalıştığını gösterir, gerçek yer konumu değildir.</p>
+</div></header>
+
+<style>
+#rakam{border-bottom:1px solid var(--line)}
+.rak{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.rak{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rak div{border-top:3px solid var(--line);padding-top:10px}
+.rak div:first-child{border-color:var(--co)}
+.rak b{display:block;font:700 clamp(30px,4vw,44px)/1.05 "Inter Tight",sans-serif}
+.rak div:first-child b{color:var(--co)}
+.rak span{color:var(--mut);font-size:14px}
+#cizgi{width:100%;height:120px;display:block;margin-top:22px;cursor:pointer}
+</style>
+<section id="rakam" class="band"><div class="in">
+ <div class="rak">
+  <div><b id="r-say">–</b><span>sayılan kişi (en az <span id="r-sure"></span> s görülen iz)</span></div>
+  <div><b id="r-anlik">–</b><span>şu an görünen kişi</span></div>
+  <div><b id="r-fps">–</b><span>işleme hızı, kare/s (T4 GPU)</span></div>
+  <div><b id="r-sahne">–</b><span>baskın sahne sınıfı</span></div>
+ </div>
+ <svg id="cizgi" aria-label="Karelere göre görünen kişi sayısı; tıklayınca video o ana gider"></svg>
+ <p style="margin:4px 0 0;color:var(--mut);font-size:14px">Karelere göre görünen kişi sayısı. Grafiğe tıklayınca video o ana gider.</p>
+</div></section>
+
+<style>
+#liste h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+#liste .ust2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
+#liste p{margin:0;color:var(--mut)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--card)}
+tr.akt td:first-child{color:var(--co);font-weight:700}
+tr.sec{background:light-dark(#fff0ec,#2a1a16)}
+</style>
+<section id="liste" class="band"><div class="in">
+ <div class="ust2">
+  <div><h2>Sayılan kişiler</h2><p>Bir satıra tıklayınca video, kişinin ilk görüldüğü ana gider. Vurgulu numaralar şu an görünenlerdir.</p></div>
+  <button class="btn" id="kopya">GeoJSON'u kopyala</button>
+ </div>
+ <div class="scroll"><table class="stack" id="tablo">
+  <thead><tr><th>Kişi</th><th>İz</th><th>Görüldüğü süre</th><th>Kare</th><th>Güven</th><th>Enlem</th><th>Boylam</th></tr></thead>
+  <tbody></tbody>
+ </table></div>
+ <p id="not" style="margin-top:14px;font-size:14px"></p>
+</div></section>
+
+<script type="application/json" id="veri">{"kalabalik":{"ozet":{"kare":464,"fps_video":30.0,"isleme_fps":15.95,"sayilan_kisi":66,"iz_sayisi":92,"en_az_sure_s":1.7,"sahne_sinifi":"Normal","ms_kare":{"tespit":28.6,"takip":18.3,"hasar":22.5}},"hedef":[{"k":1,"t":1,"la":40.55088,"lo":34.955703,"n":31.2,"e":8.7,"g":0.75,"f":352,"a":0.0,"b":11.9,"y":5.28,"s":true},{"k":2,"t":2,"la":40.550848,"lo":34.955642,"n":27.6,"e":3.6,"g":0.76,"f":464,"a":0.0,"b":15.43,"y":8.23,"s":true},{"k":3,"t":3,"la":40.550837,"lo":34.955389,"n":26.3,"e":-17.8,"g":0.73,"f":464,"a":0.0,"b":15.43,"y":3.66,"s":true},{"k":4,"t":4,"la":40.550915,"lo":34.955614,"n":35.1,"e":1.2,"g":0.72,"f":124,"a":0.0,"b":4.27,"y":3.94,"s":true},{"k":5,"t":5,"la":40.550919,"lo":34.955602,"n":35.6,"e":0.2,"g":0.72,"f":460,"a":0.0,"b":15.43,"y":3.61,"s":true},{"k":6,"t":6,"la":40.550989,"lo":34.955398,"n":43.3,"e":-17.1,"g":0.72,"f":464,"a":0.0,"b":15.43,"y":6.15,"s":true},{"k":7,"t":7,"la":40.550898,"lo":34.955255,"n":33.2,"e":-29.2,"g":0.67,"f":444,"a":0.0,"b":14.77,"y":6.07,"s":true},{"k":8,"t":8,"la":40.550944,"lo":34.955279,"n":38.3,"e":-27.2,"g":0.74,"f":464,"a":0.0,"b":15.43,"y":8.69,"s":true},{"k":null,"t":9,"la":40.550909,"lo":34.955573,"n":34.4,"e":-2.3,"g":0.61,"f":33,"a":0.0,"b":1.07,"y":1.5,"s":false},{"k":9,"t":10,"la":40.550993,"lo":34.955627,"n":43.7,"e":2.3,"g":0.67,"f":464,"a":0.0,"b":15.43,"y":4.84,"s":true},{"k":10,"t":11,"la":40.550873,"lo":34.955568,"n":30.4,"e":-2.7,"g":0.74,"f":131,"a":0.0,"b":4.57,"y":2.18,"s":true},{"k":11,"t":12,"la":40.550799,"lo":34.955376,"n":22.1,"e":-19.0,"g":0.63,"f":371,"a":0.0,"b":12.33,"y":3.03,"s":true},{"k":12,"t":13,"la":40.550762,"lo":34.95546,"n":18.0,"e":-11.9,"g":0.71,"f":457,"a":0.0,"b":15.43,"y":5.42,"s":true},{"k":13,"t":14,"la":40.550946,"lo":34.955296,"n":38.5,"e":-25.7,"g":0.65,"f":378,"a":0.0,"b":12.57,"y":5.39,"s":true},{"k":14,"t":15,"la":40.550862,"lo":34.955596,"n":29.1,"e":-0.3,"g":0.74,"f":119,"a":0.0,"b":3.93,"y":2.45,"s":true},{"k":15,"t":16,"la":40.550824,"lo":34.955444,"n":24.9,"e":-13.2,"g":0.77,"f":464,"a":0.0,"b":15.43,"y":3.31,"s":true},{"k":16,"t":17,"la":40.550841,"lo":34.955298,"n":26.9,"e":-25.5,"g":0.69,"f":464,"a":0.0,"b":15.43,"y":4.68,"s":true},{"k":null,"t":18,"la":40.550947,"lo":34.955286,"n":38.6,"e":-26.5,"g":0.46,"f":9,"a":0.0,"b":0.27,"y":0.5,"s":false},{"k":17,"t":19,"la":40.550839,"lo":34.955356,"n":26.6,"e":-20.6,"g":0.72,"f":464,"a":0.0,"b":15.43,"y":4.09,"s":true},{"k":18,"t":20,"la":40.550756,"lo":34.955454,"n":17.4,"e":-12.3,"g":0.67,"f":367,"a":0.0,"b":12.2,"y":4.21,"s":true},{"k":19,"t":21,"la":40.550867,"lo":34.955566,"n":29.8,"e":-2.9,"g":0.71,"f":458,"a":0.0,"b":15.43,"y":3.26,"s":true},{"k":20,"t":22,"la":40.551104,"lo":34.955321,"n":56.1,"e":-23.6,"g":0.62,"f":405,"a":0.0,"b":13.57,"y":8.38,"s":true},{"k":21,"t":23,"la":40.551094,"lo":34.95545,"n":55.0,"e":-12.7,"g":0.67,"f":444,"a":0.0,"b":15.43,"y":13.35,"s":true},{"k":22,"t":24,"la":40.550952,"lo":34.955339,"n":39.2,"e":-22.1,"g":0.65,"f":464,"a":0.0,"b":15.43,"y":5.45,"s":true},{"k":null,"t":25,"la":40.551084,"lo":34.955282,"n":53.9,"e":-26.9,"g":0.57,"f":27,"a":0.1,"b":1.13,"y":0.73,"s":false},{"k":23,"t":26,"la":40.550994,"lo":34.955593,"n":43.9,"e":-0.6,"g":0.59,"f":436,"a":0.1,"b":15.43,"y":5.62,"s":true},{"k":24,"t":27,"la":40.550986,"lo":34.955744,"n":42.9,"e":12.1,"g":0.52,"f":290,"a":0.23,"b":10.23,"y":4.44,"s":true},{"k":25,"t":28,"la":40.551013,"lo":34.95545,"n":46.0,"e":-12.7,"g":0.56,"f":408,"a":0.57,"b":15.07,"y":6.54,"s":true},{"k":26,"t":31,"la":40.551015,"lo":34.955435,"n":46.2,"e":-13.9,"g":0.59,"f":353,"a":0.87,"b":12.6,"y":6.24,"s":true},{"k":27,"t":32,"la":40.550716,"lo":34.955495,"n":12.9,"e":-8.9,"g":0.73,"f":437,"a":0.9,"b":15.43,"y":6.55,"s":true},{"k":28,"t":33,"la":40.550799,"lo":34.955379,"n":22.1,"e":-18.7,"g":0.53,"f":428,"a":1.2,"b":15.43,"y":4.63,"s":true},{"k":29,"t":34,"la":40.550715,"lo":34.955589,"n":12.8,"e":-0.9,"g":0.62,"f":163,"a":1.23,"b":6.87,"y":2.06,"s":true},{"k":null,"t":35,"la":40.551084,"lo":34.955314,"n":53.9,"e":-24.2,"g":0.51,"f":45,"a":1.6,"b":3.4,"y":1.13,"s":false},{"k":30,"t":36,"la":40.550821,"lo":34.955573,"n":24.6,"e":-2.3,"g":0.75,"f":415,"a":1.63,"b":15.43,"y":4.88,"s":true},{"k":31,"t":37,"la":40.551008,"lo":34.955276,"n":45.5,"e":-27.4,"g":0.61,"f":116,"a":2.3,"b":6.13,"y":3.9,"s":true},{"k":32,"t":38,"la":40.550964,"lo":34.955338,"n":40.5,"e":-22.2,"g":0.59,"f":95,"a":2.4,"b":5.53,"y":3.0,"s":true},{"k":33,"t":39,"la":40.550733,"lo":34.955357,"n":14.9,"e":-20.5,"g":0.75,"f":129,"a":3.17,"b":7.43,"y":5.02,"s":true},{"k":34,"t":41,"la":40.551021,"lo":34.955391,"n":46.8,"e":-17.7,"g":0.56,"f":150,"a":3.6,"b":8.9,"y":3.38,"s":true},{"k":35,"t":42,"la":40.550923,"lo":34.955407,"n":36.0,"e":-16.4,"g":0.35,"f":241,"a":3.73,"b":11.73,"y":1.25,"s":true},{"k":36,"t":43,"la":40.551187,"lo":34.955156,"n":65.4,"e":-37.5,"g":0.67,"f":276,"a":3.77,"b":12.93,"y":8.64,"s":true},{"k":37,"t":48,"la":40.550911,"lo":34.955233,"n":34.7,"e":-31.0,"g":0.51,"f":276,"a":4.17,"b":13.33,"y":2.72,"s":true},{"k":38,"t":49,"la":40.551254,"lo":34.955264,"n":72.8,"e":-28.4,"g":0.67,"f":333,"a":4.37,"b":15.43,"y":14.87,"s":true},{"k":null,"t":50,"la":40.551068,"lo":34.9557,"n":52.1,"e":8.5,"g":0.36,"f":48,"a":4.43,"b":7.07,"y":1.44,"s":false},{"k":39,"t":51,"la":40.550904,"lo":34.955651,"n":33.8,"e":4.3,"g":0.73,"f":330,"a":4.47,"b":15.43,"y":2.83,"s":true},{"k":40,"t":52,"la":40.550897,"lo":34.955218,"n":33.0,"e":-32.3,"g":0.5,"f":267,"a":4.6,"b":14.2,"y":2.7,"s":true},{"k":41,"t":54,"la":40.550879,"lo":34.955632,"n":31.0,"e":2.7,"g":0.75,"f":318,"a":4.87,"b":15.43,"y":3.92,"s":true},{"k":42,"t":56,"la":40.550937,"lo":34.955192,"n":37.5,"e":-34.5,"g":0.52,"f":213,"a":5.23,"b":12.3,"y":3.28,"s":true},{"k":43,"t":58,"la":40.550994,"lo":34.955178,"n":43.8,"e":-35.7,"g":0.7,"f":289,"a":5.83,"b":15.43,"y":5.2,"s":true},{"k":null,"t":60,"la":40.551217,"lo":34.954866,"n":68.7,"e":-62.1,"g":0.72,"f":4,"a":6.47,"b":6.57,"y":0.36,"s":false},{"k":null,"t":61,"la":40.551025,"lo":34.955387,"n":47.3,"e":-18.0,"g":0.56,"f":18,"a":6.47,"b":7.03,"y":0.53,"s":false},{"k":null,"t":62,"la":40.550932,"lo":34.95566,"n":36.9,"e":5.0,"g":0.7,"f":46,"a":6.47,"b":7.97,"y":1.06,"s":false},{"k":44,"t":64,"la":40.551006,"lo":34.955161,"n":45.2,"e":-37.1,"g":0.67,"f":246,"a":7.27,"b":15.43,"y":5.4,"s":true},{"k":45,"t":65,"la":40.551247,"lo":34.955166,"n":72.1,"e":-36.7,"g":0.43,"f":125,"a":7.27,"b":11.7,"y":6.32,"s":true},{"k":46,"t":67,"la":40.551058,"lo":34.955134,"n":51.0,"e":-39.5,"g":0.61,"f":232,"a":7.73,"b":15.43,"y":5.95,"s":true},{"k":47,"t":68,"la":40.551032,"lo":34.955478,"n":48.1,"e":-10.3,"g":0.51,"f":152,"a":7.77,"b":12.8,"y":2.89,"s":true},{"k":48,"t":69,"la":40.550737,"lo":34.955461,"n":15.2,"e":-11.8,"g":0.72,"f":135,"a":7.9,"b":12.37,"y":4.01,"s":true},{"k":49,"t":70,"la":40.551265,"lo":34.955094,"n":74.1,"e":-42.8,"g":0.72,"f":227,"a":7.9,"b":15.43,"y":12.23,"s":true},{"k":null,"t":71,"la":40.551229,"lo":34.955018,"n":70.0,"e":-49.2,"g":0.5,"f":47,"a":8.1,"b":9.63,"y":4.67,"s":false},{"k":50,"t":72,"la":40.5512,"lo":34.955243,"n":66.8,"e":-30.2,"g":0.74,"f":216,"a":8.27,"b":15.43,"y":11.8,"s":true},{"k":51,"t":73,"la":40.550893,"lo":34.955476,"n":32.6,"e":-10.5,"g":0.74,"f":212,"a":8.4,"b":15.43,"y":5.01,"s":true},{"k":52,"t":74,"la":40.551047,"lo":34.955704,"n":49.8,"e":8.8,"g":0.55,"f":73,"a":8.7,"b":12.1,"y":1.47,"s":true},{"k":53,"t":75,"la":40.5512,"lo":34.955087,"n":66.8,"e":-43.4,"g":0.61,"f":189,"a":9.17,"b":15.43,"y":7.49,"s":true},{"k":54,"t":76,"la":40.551038,"lo":34.955796,"n":48.8,"e":16.6,"g":0.47,"f":61,"a":9.17,"b":11.17,"y":1.35,"s":true},{"k":55,"t":77,"la":40.551037,"lo":34.95552,"n":48.7,"e":-6.8,"g":0.49,"f":128,"a":9.53,"b":13.9,"y":1.8,"s":true},{"k":null,"t":78,"la":40.550935,"lo":34.955211,"n":37.3,"e":-32.9,"g":0.46,"f":46,"a":9.7,"b":11.2,"y":0.97,"s":false},{"k":56,"t":81,"la":40.551289,"lo":34.954995,"n":76.7,"e":-51.2,"g":0.72,"f":159,"a":10.17,"b":15.43,"y":8.84,"s":true},{"k":57,"t":82,"la":40.551421,"lo":34.954946,"n":91.4,"e":-55.3,"g":0.48,"f":158,"a":10.2,"b":15.43,"y":8.68,"s":true},{"k":58,"t":85,"la":40.550928,"lo":34.955146,"n":36.5,"e":-38.4,"g":0.76,"f":153,"a":10.37,"b":15.43,"y":2.95,"s":true},{"k":59,"t":87,"la":40.55127,"lo":34.95499,"n":74.5,"e":-51.6,"g":0.68,"f":144,"a":10.67,"b":15.43,"y":7.64,"s":true},{"k":60,"t":88,"la":40.551003,"lo":34.955695,"n":44.9,"e":8.0,"g":0.65,"f":142,"a":10.73,"b":15.43,"y":1.28,"s":true},{"k":61,"t":89,"la":40.551229,"lo":34.95496,"n":70.1,"e":-54.1,"g":0.72,"f":123,"a":11.37,"b":15.43,"y":4.91,"s":true},{"k":62,"t":90,"la":40.551419,"lo":34.954872,"n":91.1,"e":-61.5,"g":0.68,"f":112,"a":11.4,"b":15.1,"y":8.57,"s":true},{"k":63,"t":94,"la":40.551198,"lo":34.954982,"n":66.6,"e":-52.3,"g":0.71,"f":94,"a":12.33,"b":15.43,"y":5.49,"s":true},{"k":64,"t":99,"la":40.55119,"lo":34.95501,"n":65.6,"e":-49.9,"g":0.69,"f":76,"a":12.93,"b":15.43,"y":3.82,"s":true},{"k":65,"t":101,"la":40.551274,"lo":34.955013,"n":75.0,"e":-49.7,"g":0.62,"f":66,"a":13.0,"b":15.43,"y":4.29,"s":true},{"k":66,"t":104,"la":40.551077,"lo":34.955061,"n":53.1,"e":-45.5,"g":0.79,"f":64,"a":13.33,"b":15.43,"y":4.5,"s":true},{"k":null,"t":108,"la":40.55139,"lo":34.95483,"n":88.0,"e":-65.1,"g":0.49,"f":46,"a":13.93,"b":15.43,"y":3.03,"s":false},{"k":null,"t":109,"la":40.551314,"lo":34.955006,"n":79.5,"e":-50.2,"g":0.59,"f":24,"a":13.97,"b":14.73,"y":2.07,"s":false},{"k":null,"t":112,"la":40.551111,"lo":34.955018,"n":56.9,"e":-49.2,"g":0.72,"f":41,"a":14.1,"b":15.43,"y":1.85,"s":false},{"k":null,"t":113,"la":40.550935,"lo":34.955709,"n":37.3,"e":9.3,"g":0.75,"f":41,"a":14.1,"b":15.43,"y":1.7,"s":false},{"k":null,"t":114,"la":40.551054,"lo":34.955593,"n":50.6,"e":-0.6,"g":0.45,"f":40,"a":14.13,"b":15.43,"y":0.6,"s":false},{"k":null,"t":115,"la":40.551045,"lo":34.955069,"n":49.5,"e":-44.9,"g":0.78,"f":38,"a":14.2,"b":15.43,"y":2.59,"s":false},{"k":null,"t":117,"la":40.550989,"lo":34.955425,"n":43.3,"e":-14.8,"g":0.64,"f":35,"a":14.3,"b":15.43,"y":0.58,"s":false},{"k":null,"t":119,"la":40.551271,"lo":34.954853,"n":74.7,"e":-63.2,"g":0.71,"f":33,"a":14.37,"b":15.43,"y":2.35,"s":false},{"k":null,"t":122,"la":40.551079,"lo":34.955007,"n":53.3,"e":-50.2,"g":0.74,"f":26,"a":14.6,"b":15.43,"y":1.44,"s":false},{"k":null,"t":123,"la":40.551261,"lo":34.954842,"n":73.5,"e":-64.1,"g":0.65,"f":24,"a":14.67,"b":15.43,"y":1.69,"s":false},{"k":null,"t":125,"la":40.550856,"lo":34.955308,"n":28.5,"e":-24.7,"g":0.58,"f":21,"a":14.77,"b":15.43,"y":0.33,"s":false},{"k":null,"t":128,"la":40.551329,"lo":34.954841,"n":81.2,"e":-64.2,"g":0.62,"f":14,"a":15.0,"b":15.43,"y":1.08,"s":false},{"k":null,"t":130,"la":40.551266,"lo":34.954848,"n":74.1,"e":-63.6,"g":0.6,"f":11,"a":15.1,"b":15.43,"y":0.93,"s":false},{"k":null,"t":131,"la":40.551056,"lo":34.955615,"n":50.8,"e":1.3,"g":0.54,"f":9,"a":15.17,"b":15.43,"y":0.21,"s":false},{"k":null,"t":133,"la":40.551037,"lo":34.95501,"n":48.6,"e":-49.9,"g":0.72,"f":5,"a":15.3,"b":15.43,"y":0.16,"s":false},{"k":null,"t":136,"la":40.550877,"lo":34.955153,"n":30.9,"e":-37.8,"g":0.74,"f":1,"a":15.43,"b":15.43,"y":0.0,"s":false}],"anlik":[24,24,24,26,26,26,26,27,27,26,26,26,26,26,26,26,26,27,27,27,26,26,26,25,25,27,28,29,29,29,29,29,29,28,28,27,27,29,29,29,29,29,29,29,29,29,29,29,30,31,31,31,31,30,30,30,30,30,31,31,31,30,29,28,28,28,28,28,30,31,31,31,33,33,33,33,33,33,33,33,33,32,32,32,32,32,33,33,33,33,33,33,33,33,33,34,34,34,34,34,33,33,34,33,33,33,32,32,33,33,33,33,34,35,35,36,36,36,36,35,35,35,35,35,35,36,36,36,36,35,35,36,36,37,37,37,37,37,38,38,38,38,38,38,38,38,39,38,38,38,38,38,38,38,38,38,38,39,38,38,38,38,38,38,38,38,39,38,38,38,38,38,38,38,38,39,39,39,39,39,39,38,38,38,38,37,38,38,38,38,38,38,38,38,42,42,42,42,40,40,40,41,41,41,41,41,40,39,39,39,39,39,38,37,37,37,38,38,40,40,40,40,40,40,39,39,39,39,39,39,39,39,40,41,41,40,40,42,42,42,41,41,41,42,42,42,42,42,43,43,43,43,44,44,44,44,44,44,44,44,45,46,46,46,46,46,46,46,45,45,45,45,45,45,45,47,46,46,46,46,46,46,46,46,46,47,48,48,48,48,47,48,48,48,48,48,48,48,48,48,48,48,48,48,48,49,50,50,49,49,49,50,50,50,50,50,50,50,50,50,51,50,50,50,50,50,50,49,50,50,50,50,50,50,50,50,49,48,49,49,49,49,50,50,50,50,50,51,51,51,51,51,50,49,50,50,50,50,49,49,49,49,49,49,48,48,48,46,46,46,46,45,44,43,44,44,44,44,43,42,42,42,42,42,42,41,41,41,42,41,42,42,42,42,42,43,43,42,42,42,43,43,43,43,43,43,43,43,42,42,42,42,42,42,42,42,42,42,42,43,43,43,43,45,46,46,47,46,46,47,47,48,48,48,48,48,48,48,49,49,50,50,50,49,48,48,48,48,48,48,49,50,50,50,49,50,50,50,50,51,51,51,51,52],"hasar":[{"z":0.0,"c":"Normal","p":0.9952},{"z":1.0,"c":"Normal","p":0.9999},{"z":2.0,"c":"Normal","p":0.9994},{"z":3.0,"c":"Normal","p":0.9995},{"z":4.0,"c":"Normal","p":0.991},{"z":5.0,"c":"Normal","p":0.9966},{"z":6.0,"c":"Normal","p":0.9984},{"z":7.0,"c":"Normal","p":0.9885},{"z":8.0,"c":"Normal","p":0.9947},{"z":9.0,"c":"Normal","p":0.9968},{"z":10.0,"c":"Normal","p":0.9972},{"z":11.0,"c":"Normal","p":0.9996},{"z":12.0,"c":"Normal","p":0.9989},{"z":13.0,"c":"Normal","p":0.9927},{"z":14.0,"c":"Normal","p":0.9979},{"z":15.0,"c":"Normal","p":0.9964}]},"seyrek":{"ozet":{"kare":363,"fps_video":30.0,"isleme_fps":17.4,"sayilan_kisi":43,"iz_sayisi":81,"en_az_sure_s":1.7,"sahne_sinifi":"Normal","ms_kare":{"tespit":25.9,"takip":16.4,"hasar":21.4}},"hedef":[{"k":null,"t":1,"la":40.55091,"lo":34.95563,"n":34.6,"e":2.5,"g":0.63,"f":26,"a":0.0,"b":0.83,"y":2.28,"s":false},{"k":1,"t":2,"la":40.551118,"lo":34.955631,"n":57.6,"e":2.6,"g":0.58,"f":77,"a":0.0,"b":2.53,"y":2.73,"s":true},{"k":null,"t":3,"la":40.550855,"lo":34.95566,"n":28.4,"e":5.1,"g":0.5,"f":11,"a":0.0,"b":0.33,"y":0.65,"s":false},{"k":null,"t":4,"la":40.551286,"lo":34.955517,"n":76.4,"e":-7.1,"g":0.54,"f":21,"a":0.0,"b":0.67,"y":2.47,"s":false},{"k":2,"t":5,"la":40.551214,"lo":34.955166,"n":68.4,"e":-36.7,"g":0.5,"f":94,"a":0.0,"b":3.1,"y":3.55,"s":true},{"k":null,"t":7,"la":40.551215,"lo":34.955094,"n":68.4,"e":-42.8,"g":0.43,"f":9,"a":0.17,"b":0.43,"y":1.21,"s":false},{"k":null,"t":8,"la":40.551239,"lo":34.955125,"n":71.2,"e":-40.2,"g":0.51,"f":12,"a":0.2,"b":0.6,"y":1.81,"s":false},{"k":3,"t":9,"la":40.551067,"lo":34.955597,"n":51.9,"e":-0.3,"g":0.55,"f":99,"a":0.2,"b":3.47,"y":1.53,"s":true},{"k":4,"t":10,"la":40.550961,"lo":34.95567,"n":40.2,"e":5.9,"g":0.59,"f":88,"a":0.2,"b":3.1,"y":6.28,"s":true},{"k":5,"t":12,"la":40.550924,"lo":34.955593,"n":36.1,"e":-0.6,"g":0.63,"f":164,"a":0.27,"b":5.7,"y":2.5,"s":true},{"k":null,"t":14,"la":40.550888,"lo":34.955238,"n":32.1,"e":-30.6,"g":0.53,"f":11,"a":0.5,"b":0.83,"y":0.12,"s":false},{"k":null,"t":17,"la":40.551223,"lo":34.955232,"n":69.3,"e":-31.1,"g":0.52,"f":17,"a":1.0,"b":1.53,"y":0.17,"s":false},{"k":6,"t":19,"la":40.550865,"lo":34.955559,"n":29.5,"e":-3.5,"g":0.72,"f":247,"a":1.07,"b":9.63,"y":4.88,"s":true},{"k":null,"t":20,"la":40.55122,"lo":34.955174,"n":69.0,"e":-36.0,"g":0.59,"f":7,"a":1.07,"b":1.27,"y":0.06,"s":false},{"k":7,"t":21,"la":40.551065,"lo":34.955618,"n":51.8,"e":1.5,"g":0.58,"f":51,"a":1.17,"b":2.83,"y":1.06,"s":true},{"k":null,"t":23,"la":40.551274,"lo":34.955574,"n":75.1,"e":-2.2,"g":0.5,"f":13,"a":1.27,"b":1.67,"y":1.46,"s":false},{"k":8,"t":24,"la":40.550977,"lo":34.955603,"n":41.9,"e":0.2,"g":0.63,"f":88,"a":1.4,"b":4.3,"y":1.09,"s":true},{"k":9,"t":27,"la":40.551237,"lo":34.955453,"n":71.0,"e":-12.5,"g":0.52,"f":188,"a":1.87,"b":8.1,"y":2.43,"s":true},{"k":10,"t":29,"la":40.550928,"lo":34.955597,"n":36.5,"e":-0.3,"g":0.53,"f":135,"a":2.1,"b":6.57,"y":3.44,"s":true},{"k":11,"t":30,"la":40.551141,"lo":34.955095,"n":60.2,"e":-42.7,"g":0.54,"f":72,"a":2.33,"b":4.7,"y":2.44,"s":true},{"k":null,"t":32,"la":40.550812,"lo":34.95519,"n":23.6,"e":-34.7,"g":0.59,"f":24,"a":2.43,"b":3.2,"y":1.44,"s":false},{"k":null,"t":33,"la":40.550816,"lo":34.955165,"n":24.0,"e":-36.8,"g":0.51,"f":18,"a":2.57,"b":3.13,"y":1.09,"s":false},{"k":12,"t":35,"la":40.550838,"lo":34.955639,"n":26.5,"e":3.3,"g":0.69,"f":94,"a":3.17,"b":6.27,"y":1.15,"s":true},{"k":13,"t":37,"la":40.551201,"lo":34.955438,"n":66.9,"e":-13.7,"g":0.55,"f":210,"a":3.3,"b":10.27,"y":5.38,"s":true},{"k":14,"t":38,"la":40.551257,"lo":34.955488,"n":73.1,"e":-9.5,"g":0.53,"f":135,"a":3.4,"b":7.87,"y":2.8,"s":true},{"k":15,"t":39,"la":40.551114,"lo":34.955361,"n":57.2,"e":-20.2,"g":0.67,"f":142,"a":3.7,"b":8.4,"y":11.54,"s":true},{"k":null,"t":40,"la":40.550884,"lo":34.955439,"n":31.7,"e":-13.7,"g":0.65,"f":22,"a":3.87,"b":4.57,"y":5.04,"s":false},{"k":16,"t":41,"la":40.551088,"lo":34.955492,"n":54.4,"e":-9.1,"g":0.54,"f":95,"a":4.07,"b":7.4,"y":4.47,"s":true},{"k":17,"t":43,"la":40.551042,"lo":34.955368,"n":49.2,"e":-19.6,"g":0.63,"f":110,"a":4.6,"b":8.23,"y":8.07,"s":true},{"k":18,"t":46,"la":40.551042,"lo":34.955597,"n":49.2,"e":-0.3,"g":0.58,"f":170,"a":5.3,"b":10.93,"y":20.53,"s":true},{"k":19,"t":47,"la":40.550838,"lo":34.955498,"n":26.5,"e":-8.6,"g":0.6,"f":104,"a":5.87,"b":9.3,"y":8.81,"s":true},{"k":20,"t":48,"la":40.551108,"lo":34.955367,"n":56.5,"e":-19.7,"g":0.69,"f":157,"a":5.87,"b":11.07,"y":13.74,"s":true},{"k":21,"t":49,"la":40.55085,"lo":34.955357,"n":27.8,"e":-20.6,"g":0.64,"f":123,"a":5.93,"b":10.3,"y":7.21,"s":true},{"k":22,"t":50,"la":40.551127,"lo":34.955219,"n":58.6,"e":-32.2,"g":0.45,"f":135,"a":5.93,"b":10.4,"y":20.36,"s":true},{"k":23,"t":51,"la":40.551108,"lo":34.955382,"n":56.6,"e":-18.4,"g":0.61,"f":154,"a":5.97,"b":11.07,"y":12.95,"s":true},{"k":24,"t":52,"la":40.551105,"lo":34.955396,"n":56.2,"e":-17.2,"g":0.64,"f":152,"a":6.0,"b":11.03,"y":12.26,"s":true},{"k":25,"t":54,"la":40.550858,"lo":34.955331,"n":28.7,"e":-22.7,"g":0.62,"f":132,"a":6.07,"b":10.43,"y":6.67,"s":true},{"k":26,"t":55,"la":40.551094,"lo":34.955336,"n":55.0,"e":-22.3,"g":0.68,"f":148,"a":6.17,"b":11.07,"y":11.57,"s":true},{"k":null,"t":56,"la":40.551145,"lo":34.955309,"n":60.7,"e":-24.6,"g":0.47,"f":41,"a":6.23,"b":7.57,"y":2.63,"s":false},{"k":27,"t":64,"la":40.551085,"lo":34.95528,"n":54.0,"e":-27.1,"g":0.56,"f":126,"a":6.5,"b":11.07,"y":10.87,"s":true},{"k":28,"t":65,"la":40.551025,"lo":34.955029,"n":47.3,"e":-48.3,"g":0.66,"f":118,"a":6.53,"b":10.43,"y":4.41,"s":true},{"k":29,"t":66,"la":40.55111,"lo":34.955519,"n":56.7,"e":-6.8,"g":0.49,"f":89,"a":6.53,"b":10.3,"y":3.92,"s":true},{"k":30,"t":67,"la":40.550933,"lo":34.955224,"n":37.0,"e":-31.8,"g":0.6,"f":100,"a":6.67,"b":9.97,"y":11.32,"s":true},{"k":null,"t":68,"la":40.551176,"lo":34.955277,"n":64.2,"e":-27.3,"g":0.51,"f":22,"a":6.77,"b":7.47,"y":2.01,"s":false},{"k":null,"t":69,"la":40.550958,"lo":34.955934,"n":39.9,"e":28.2,"g":0.54,"f":5,"a":6.77,"b":6.9,"y":0.38,"s":false},{"k":null,"t":72,"la":40.551139,"lo":34.955076,"n":60.0,"e":-44.3,"g":0.65,"f":36,"a":6.97,"b":8.13,"y":6.13,"s":false},{"k":31,"t":73,"la":40.551132,"lo":34.956066,"n":59.2,"e":39.5,"g":0.61,"f":64,"a":6.97,"b":9.3,"y":15.95,"s":true},{"k":null,"t":78,"la":40.551234,"lo":34.955996,"n":70.6,"e":33.5,"g":0.45,"f":11,"a":7.1,"b":7.43,"y":1.06,"s":false},{"k":32,"t":79,"la":40.550827,"lo":34.955284,"n":25.3,"e":-26.8,"g":0.56,"f":99,"a":7.1,"b":10.37,"y":3.91,"s":true},{"k":33,"t":80,"la":40.550867,"lo":34.955432,"n":29.7,"e":-14.2,"g":0.54,"f":97,"a":7.17,"b":10.37,"y":4.94,"s":true},{"k":34,"t":81,"la":40.550862,"lo":34.955468,"n":29.2,"e":-11.1,"g":0.73,"f":98,"a":7.17,"b":10.4,"y":5.07,"s":true},{"k":35,"t":82,"la":40.551038,"lo":34.955018,"n":48.8,"e":-49.3,"g":0.62,"f":98,"a":7.17,"b":10.4,"y":4.13,"s":true},{"k":36,"t":84,"la":40.550922,"lo":34.955174,"n":35.9,"e":-36.1,"g":0.61,"f":86,"a":7.3,"b":10.13,"y":8.52,"s":true},{"k":null,"t":86,"la":40.550857,"lo":34.955234,"n":28.6,"e":-31.0,"g":0.61,"f":24,"a":7.4,"b":8.17,"y":3.96,"s":false},{"k":37,"t":87,"la":40.550879,"lo":34.955476,"n":31.1,"e":-10.5,"g":0.58,"f":94,"a":7.43,"b":10.53,"y":4.72,"s":true},{"k":null,"t":95,"la":40.551047,"lo":34.955624,"n":49.7,"e":2.0,"g":0.36,"f":26,"a":7.83,"b":8.67,"y":6.85,"s":false},{"k":null,"t":101,"la":40.550962,"lo":34.955734,"n":40.4,"e":11.3,"g":0.57,"f":45,"a":7.87,"b":9.33,"y":2.38,"s":false},{"k":38,"t":103,"la":40.550952,"lo":34.95523,"n":39.2,"e":-31.3,"g":0.59,"f":82,"a":7.9,"b":10.73,"y":1.61,"s":true},{"k":null,"t":106,"la":40.550858,"lo":34.955175,"n":28.8,"e":-35.9,"g":0.57,"f":50,"a":7.93,"b":9.57,"y":4.44,"s":false},{"k":39,"t":113,"la":40.551065,"lo":34.955036,"n":51.8,"e":-47.7,"g":0.55,"f":73,"a":8.13,"b":10.53,"y":1.72,"s":true},{"k":40,"t":116,"la":40.550918,"lo":34.955552,"n":35.4,"e":-4.0,"g":0.63,"f":77,"a":8.2,"b":10.73,"y":2.9,"s":true},{"k":null,"t":118,"la":40.550888,"lo":34.955762,"n":32.0,"e":13.7,"g":0.55,"f":8,"a":8.23,"b":8.5,"y":1.25,"s":false},{"k":null,"t":120,"la":40.550865,"lo":34.955623,"n":29.5,"e":2.0,"g":0.6,"f":1,"a":8.37,"b":8.37,"y":0.0,"s":false},{"k":41,"t":128,"la":40.550939,"lo":34.955735,"n":37.7,"e":11.4,"g":0.65,"f":56,"a":8.67,"b":10.5,"y":7.85,"s":true},{"k":42,"t":130,"la":40.550881,"lo":34.955815,"n":31.2,"e":18.2,"g":0.72,"f":79,"a":8.67,"b":11.27,"y":5.83,"s":true},{"k":43,"t":133,"la":40.55095,"lo":34.955202,"n":39.0,"e":-33.7,"g":0.52,"f":59,"a":8.7,"b":10.63,"y":1.96,"s":true},{"k":null,"t":139,"la":40.550923,"lo":34.955555,"n":36.0,"e":-3.8,"g":0.49,"f":9,"a":9.0,"b":9.27,"y":0.22,"s":false},{"k":null,"t":140,"la":40.551156,"lo":34.956112,"n":61.8,"e":43.3,"g":0.45,"f":42,"a":9.03,"b":10.7,"y":2.12,"s":false},{"k":null,"t":144,"la":40.551067,"lo":34.955296,"n":51.9,"e":-25.7,"g":0.61,"f":1,"a":9.17,"b":9.17,"y":0.0,"s":false},{"k":null,"t":145,"la":40.551028,"lo":34.955835,"n":47.7,"e":19.9,"g":0.53,"f":41,"a":9.23,"b":10.57,"y":2.37,"s":false},{"k":null,"t":150,"la":40.551059,"lo":34.955016,"n":51.1,"e":-49.4,"g":0.49,"f":32,"a":9.5,"b":10.53,"y":3.05,"s":false},{"k":null,"t":155,"la":40.550981,"lo":34.955443,"n":42.5,"e":-13.3,"g":0.57,"f":50,"a":9.6,"b":11.23,"y":6.35,"s":false},{"k":null,"t":158,"la":40.550873,"lo":34.955805,"n":30.4,"e":17.4,"g":0.49,"f":27,"a":9.77,"b":11.07,"y":2.45,"s":false},{"k":null,"t":160,"la":40.550828,"lo":34.956036,"n":25.4,"e":36.9,"g":0.74,"f":13,"a":9.8,"b":10.2,"y":1.32,"s":false},{"k":null,"t":162,"la":40.550913,"lo":34.955812,"n":34.8,"e":17.9,"g":0.62,"f":1,"a":9.83,"b":9.83,"y":0.0,"s":false},{"k":null,"t":163,"la":40.551107,"lo":34.956068,"n":56.4,"e":39.6,"g":0.6,"f":1,"a":9.83,"b":9.83,"y":0.0,"s":false},{"k":null,"t":164,"la":40.550902,"lo":34.955129,"n":33.6,"e":-39.8,"g":0.6,"f":14,"a":9.83,"b":10.27,"y":1.56,"s":false},{"k":null,"t":167,"la":40.5509,"lo":34.955213,"n":33.4,"e":-32.7,"g":0.57,"f":18,"a":9.97,"b":10.53,"y":2.22,"s":false},{"k":null,"t":172,"la":40.550829,"lo":34.955792,"n":25.5,"e":16.2,"g":0.49,"f":34,"a":10.23,"b":11.33,"y":5.18,"s":false},{"k":null,"t":177,"la":40.551104,"lo":34.955945,"n":56.1,"e":29.2,"g":0.49,"f":11,"a":10.67,"b":11.0,"y":3.0,"s":false},{"k":null,"t":180,"la":40.550992,"lo":34.955652,"n":43.6,"e":4.4,"g":0.58,"f":22,"a":11.37,"b":12.07,"y":5.63,"s":false}],"anlik":[5,5,5,5,5,6,9,9,9,10,10,9,9,9,8,9,9,9,9,8,8,7,7,7,7,7,5,5,5,5,6,6,8,8,8,9,9,9,10,9,9,9,10,10,10,10,10,9,9,9,9,8,8,8,8,8,9,9,9,9,9,9,9,10,10,10,10,10,10,10,11,11,11,12,12,12,12,12,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,9,9,9,8,8,9,9,9,10,10,10,9,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,11,11,11,11,10,10,10,10,10,10,10,10,10,10,10,10,10,10,9,9,9,10,10,10,11,11,11,11,11,11,11,11,11,11,10,10,10,10,12,12,14,14,15,15,17,17,17,18,17,18,18,17,17,17,17,17,18,19,21,21,20,20,21,21,21,23,23,23,23,23,22,24,24,23,23,25,25,28,28,27,27,29,29,29,31,31,30,29,29,29,28,28,28,28,28,28,28,29,30,30,30,30,30,30,29,29,29,28,29,31,29,29,29,30,29,27,27,26,25,25,26,26,28,28,29,30,30,30,30,30,30,30,31,32,32,32,32,33,32,32,32,32,30,29,29,29,29,30,30,30,29,29,28,28,28,29,30,33,31,32,31,32,31,32,32,32,32,31,31,31,31,29,27,27,24,21,19,19,18,14,13,13,13,13,12,10,10,11,11,11,11,10,10,9,8,3,3,3,3,3,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"hasar":[{"z":0.0,"c":"Normal","p":0.999},{"z":1.0,"c":"Normal","p":0.9988},{"z":2.0,"c":"Normal","p":0.9864},{"z":3.0,"c":"Normal","p":0.989},{"z":4.0,"c":"Normal","p":0.9964},{"z":5.0,"c":"Normal","p":0.9996},{"z":6.0,"c":"Normal","p":0.9999},{"z":7.0,"c":"Normal","p":0.987},{"z":8.0,"c":"Normal","p":0.9149},{"z":9.0,"c":"Normal","p":0.9866},{"z":10.0,"c":"Normal","p":0.9942},{"z":11.0,"c":"Normal","p":0.9999},{"z":12.0,"c":"Normal","p":0.9945}]}}</script>
+<script>
+{
+const V = JSON.parse(document.getElementById('veri').textContent);
+const $ = i => document.getElementById(i);
+const vid = $('vid'), plan = $('plan'), cizgi = $('cizgi'), tb = document.querySelector('#tablo tbody');
+const tr1 = (x, d = 1) => x.toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RENK = {"Normal":"#7fa89d","Yıkık bina":"#ff6f59","Yangın":"#ffb000","Sel":"#4aa3ff","Trafik kazası":"#c77dff"};
+const NOT = {kalabalik:"Basketbol sahası, kare başına ortalama 48 kişi. VisDrone etiketlerine göre sahnede 79 farklı kişi geçer; sistem 66 kişi saymıştır.",
+             seyrek:"Kavşak ve cadde, kare başına ortalama 3 yaya. VisDrone 24 yaya etiketler; sistem 43 kişi saymıştır. Farkın önemli bir bölümü motosiklet ve bisiklet sürücüleridir: VisDrone bunları yaya saymaz, model kişi olarak bulur."};
+let S = 'kalabalik', D, secili = null;
+
+function sahne(ad) {
+  S = ad; D = V[ad]; secili = null;
+  for (const k of ['kalabalik', 'seyrek']) $('s-' + k).setAttribute('aria-pressed', k === ad);
+  try { localStorage.setItem('panel-sahne', ad); } catch (e) {}
+  vid.src = 'video_' + ad + '.mp4';
+  const o = D.ozet;
+  $('r-say').textContent = o.sayilan_kisi;
+  $('r-sure').textContent = tr1(o.en_az_sure_s);
+  $('r-fps').textContent = tr1(o.isleme_fps);
+  $('r-sahne').textContent = o.sahne_sinifi;
+  $('not').textContent = NOT[ad];
+  $('hasar').innerHTML = D.hasar.map(h => `<span title="${esc(h.z)} s: ${esc(h.c)} (${esc(h.p)})" style="background:${RENK[h.c] || '#888'};opacity:${0.35 + 0.65 * h.p}"></span>`).join('');
+  const say = D.hedef.filter(h => h.s).sort((a, b) => a.k - b.k);
+  tb.innerHTML = say.map(h => `<tr data-t="${h.t}"><td>${h.k}</td><td>${h.t}</td><td>${tr1(h.a)}–${tr1(h.b)} s</td><td>${h.f}</td><td>${tr1(h.g, 2)}</td><td>${tr1(h.la, 6)}</td><td>${tr1(h.lo, 6)}</td></tr>`).join('');
+  planCiz(); cizgiCiz(); guncelle();
+}
+
+function olcek() {
+  const hs = D.hedef, pad = 8;
+  let n0 = Math.min(0, ...hs.map(h => h.n)), n1 = Math.max(...hs.map(h => h.n)), e0 = Math.min(...hs.map(h => h.e)), e1 = Math.max(0, ...hs.map(h => h.e));
+  const r = Math.max(n1 - n0, e1 - e0) / 2 + pad, cn = (n0 + n1) / 2, ce = (e0 + e1) / 2;
+  return {x: e => 200 + (e - ce) / r * 185, y: n => 200 - (n - cn) / r * 185, r};
+}
+function planCiz() {
+  const o = olcek(), adim = o.r > 60 ? 20 : 10;
+  let s = '';
+  const e0 = Math.floor((-o.r * 2) / adim) * adim;
+  for (let v = -200; v <= 200; v += adim) {
+    const x = o.x(v), y = o.y(v);
+    if (x > 5 && x < 395) s += `<line x1="${x}" y1="5" x2="${x}" y2="395" stroke="rgba(255,255,255,.08)"/>`;
+    if (y > 5 && y < 395) s += `<line x1="5" y1="${y}" x2="395" y2="${y}" stroke="rgba(255,255,255,.08)"/>`;
+  }
+  const sx = o.x(0), sy = o.y(0), olc = 185 / o.r * adim;
+  s += `<line x1="16" y1="384" x2="${16 + olc}" y2="384" stroke="#e6f5c8" stroke-width="2"/><text x="16" y="377" fill="#e6f5c8" font-size="12">${adim} m</text>`;
+  s += `<text x="384" y="22" fill="#e6f5c8" font-size="13" text-anchor="end">K ↑</text>`;
+  s += `<g transform="translate(${sx},${sy})"><path d="M0,-11 L8,8 L0,4 L-8,8Z" fill="#e6f5c8"/><text x="12" y="4" fill="#e6f5c8" font-size="12">İHA</text></g>`;
+  s += D.hedef.map(h => `<circle data-t="${h.t}" cx="${o.x(h.e).toFixed(1)}" cy="${o.y(h.n).toFixed(1)}" r="${h.s ? 4.5 : 2.5}" fill="${h.s ? '#ff6f59' : 'none'}" stroke="${h.s ? 'none' : 'rgba(230,245,200,.45)'}" opacity="${h.s ? .45 : 1}"><title>${h.s ? 'Kişi ' + h.k + ' · ' : 'Sayılmayan kısa iz · '}iz ${h.t}, ${h.f} kare</title></circle>`).join('');
+  plan.innerHTML = s;
+}
+function cizgiCiz() {
+  const w = cizgi.clientWidth || 800, h = 120, a = D.anlik, m = Math.max(...a), n = a.length;
+  const x = i => i / (n - 1) * w, y = v => h - 18 - v / m * (h - 30);
+  const yol = a.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1)).join('');
+  cizgi.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  cizgi.innerHTML = `<path d="${yol} L${w},${h - 18} L0,${h - 18}Z" fill="rgba(255,111,89,.16)"/><path d="${yol}" fill="none" stroke="#ff6f59" stroke-width="2"/>
+   <line x1="0" y1="${h - 18}" x2="${w}" y2="${h - 18}" stroke="var(--line)"/><text x="0" y="${h - 3}" font-size="12" fill="var(--mut)">0 s</text>
+   <text x="${w}" y="${h - 3}" font-size="12" fill="var(--mut)" text-anchor="end">${tr1(n / D.ozet.fps_video)} s</text>
+   <text x="4" y="12" font-size="12" fill="var(--mut)">en çok ${m}</text><line id="oynat" x1="0" y1="4" x2="0" y2="${h - 18}" stroke="var(--ink)" stroke-width="1.5"/>`;
+}
+function guncelle() {
+  if (!D) return;
+  const t = vid.currentTime || 0, k = Math.min(D.anlik.length - 1, Math.floor(t * D.ozet.fps_video));
+  $('zaman').textContent = tr1(t) + ' s';
+  $('r-anlik').textContent = D.anlik[k];
+  const hs = D.hasar.reduce((p, h) => h.z <= t ? h : p, D.hasar[0]);
+  if (hs) $('hasarYazi').textContent = hs.c + ' (' + tr1(hs.p, 2) + ')';
+  let aktif = 0;
+  for (const h of D.hedef) {
+    const on = t >= h.a && t <= h.b, c = plan.querySelector(`circle[data-t="${h.t}"]`);
+    if (!c) continue;
+    if (h.s) { c.setAttribute('opacity', on ? 1 : .3); c.setAttribute('r', h.t === secili ? 9 : on ? 6 : 4.5); if (on) aktif++; }
+    c.setAttribute('stroke', h.t === secili ? '#fff' : h.s ? 'none' : 'rgba(230,245,200,.45)');
+    c.setAttribute('stroke-width', h.t === secili ? 2.5 : 1);
+  }
+  $('aktifSay').textContent = aktif + ' sayılan kişi şu an görünür';
+  for (const r of tb.rows) { const h = +r.dataset.t, hd = D.hedef.find(x => x.t === h); r.classList.toggle('akt', t >= hd.a && t <= hd.b); r.classList.toggle('sec', h === secili); }
+  const l = cizgi.querySelector('#oynat'), w = cizgi.clientWidth || 800;
+  if (l) { const x = k / (D.anlik.length - 1) * w; l.setAttribute('x1', x); l.setAttribute('x2', x); }
+}
+function don() { guncelle(); if (!vid.paused) requestAnimationFrame(don); }
+vid.addEventListener('play', () => requestAnimationFrame(don));
+vid.addEventListener('seeked', guncelle);
+vid.addEventListener('timeupdate', guncelle);
+tb.addEventListener('click', e => { const r = e.target.closest('tr'); if (!r) return; secili = +r.dataset.t; vid.currentTime = D.hedef.find(x => x.t === secili).a; guncelle(); });
+plan.addEventListener('click', e => { const c = e.target.closest('circle'); if (!c) return; secili = +c.dataset.t; const h = D.hedef.find(x => x.t === secili); vid.currentTime = h.a; guncelle(); const r = tb.querySelector(`tr[data-t="${secili}"]`); if (r) r.scrollIntoView({block: 'nearest'}); });
+cizgi.addEventListener('click', e => { const b = cizgi.getBoundingClientRect(); vid.currentTime = (e.clientX - b.left) / b.width * D.anlik.length / D.ozet.fps_video; });
+for (const k of ['kalabalik', 'seyrek']) $('s-' + k).addEventListener('click', () => sahne(k));
+$('kopya').addEventListener('click', async () => {
+  const g = {type: 'FeatureCollection', features: D.hedef.filter(h => h.s).map(h => ({type: 'Feature', geometry: {type: 'Point', coordinates: [h.lo, h.la]}, properties: {kisi_id: h.k, takip_id: h.t, guven: h.g, kare_sayisi: h.f, ilk_s: h.a, son_s: h.b}}))};
+  try { await navigator.clipboard.writeText(JSON.stringify(g)); $('kopya').textContent = 'Kopyalandı'; } catch (e) { $('kopya').textContent = 'Kopyalanamadı'; }
+  setTimeout(() => $('kopya').textContent = "GeoJSON'u kopyala", 2000);
+});
+addEventListener('claude:export', e => e.detail.setRows('#tablo', D.hedef.filter(h => h.s).map(h => ({'Kişi': String(h.k), 'İz': String(h.t), 'Görüldüğü süre': tr1(h.a) + '–' + tr1(h.b) + ' s', 'Kare': String(h.f), 'Güven': tr1(h.g, 2), 'Enlem': String(h.la), 'Boylam': String(h.lo)}))));
+const cz = new ResizeObserver(() => { if (D) { cizgiCiz(); guncelle(); } }); cz.observe(cizgi);
+let ilk = 'kalabalik'; try { const k = localStorage.getItem('panel-sahne'); if (k && V[k]) ilk = k; } catch (e) {}
+sahne(ilk);
+}
+</script>
+</body>
+</html>
